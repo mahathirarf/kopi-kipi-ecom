@@ -1,0 +1,3 @@
+platform,mean_daily_gmv,gmv_2025,growth_last90_vs_first90,max_daily_gmv,ad_spend_pct_of_gmv,share_gmv_from_ads,share_gmv_from_affiliate,share_gmv_from_controls,share_gmv_from_baseline,mean_orders_per_day,contribution_before_ads_pct
+shopee,31589220,11195652616,0.114,90465352,0.0365,0.109,0.0633,0.2766,0.5488,705,0.2486
+tiktok,19793659,6586721680,0.397,61510033,0.0429,0.142,0.1516,0.3442,0.3646,459,0.2686

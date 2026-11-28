@@ -21,7 +21,7 @@ Kopi Kipi is not a real brand, and **all data in this repository is synthetic**.
 - Platforms: Shopee and TikTok Shop, modelled separately
 - Platform fees follow the real Shopee and TikTok Shop fee structures as of November 2026, applied to the whole period as a simplification. Every fee (mandatory or optional, with its source) and the promo plan are listed in [docs/fee_assumptions.md](docs/fee_assumptions.md), as CSV tables in [docs/tables/](docs/tables/), and as a live Excel model in [docs/kopikipi_assumptions.xlsx](docs/kopikipi_assumptions.xlsx)
 
-The generated data is committed under `data/`, so the notebooks can be opened without running the generator. To regenerate it, see [How to run](#how-to-run).
+The generated data is committed under `data/`, so the notebooks can be opened without running the generator. Every file and column is described in [docs/data_dictionary.md](docs/data_dictionary.md), including the **answer key** (the true effects) used to check the models. To regenerate the data, see [How to run](#how-to-run).
 
 ## Repository structure
 
@@ -30,16 +30,18 @@ kopi-kipi-ecom/
 ├── config/kopikipi_config.yaml   # SKUs, fees, true effects, random seed
 ├── docs/
 │   ├── fee_assumptions.md        # platform fees, promo plan, assumptions and sources
+│   ├── data_dictionary.md        # every data file and column, and the answer key
 │   ├── kopikipi_assumptions.xlsx # same assumptions as a live Excel model
 │   └── tables/                   # the same tables as CSV (viewable on GitHub)
 ├── src/
 │   ├── generate_data.py          # config -> synthetic data
+│   ├── validate_data.py          # automatic checks on the generated data
 │   ├── unit_economics.py         # promo plan, margins and break-even ROAS per SKU
 │   ├── build_assumptions_workbook.py  # builds the Excel model and CSV tables
 │   └── utils.py                  # shared helpers (paths, formatting)
 ├── data/
 │   ├── raw/                      # daily data per SKU per platform
-│   └── processed/                # store-level aggregates, calendars
+│   └── processed/                # store-level data, calendars, answer key
 ├── notebooks/                    # one notebook per part, run in order
 ├── results/                      # outputs passed between notebooks
 └── figures/                      # final charts
@@ -58,8 +60,9 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-# optional: regenerate the synthetic data (fixed seed, reproducible)
+# optional: regenerate the synthetic data (fixed seed, reproducible) and run the checks
 python -m src.generate_data
+python -m src.validate_data
 
 jupyter lab
 ```

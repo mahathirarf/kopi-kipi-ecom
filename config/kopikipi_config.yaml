@@ -10,6 +10,11 @@ period:
   start: "2024-11-29"
   end: "2026-11-28"
 
+# Part 3 forecast horizon (calendar and promo plan only; no sales)
+forecast_period:
+  start: "2026-11-29"
+  end: "2026-12-31"
+
 platforms: [shopee, tiktok]
 
 # ---------------------------------------------------------------------------
@@ -76,21 +81,116 @@ target_cm:
 # are spread over these items; orders are treated as single-SKU).
 # ---------------------------------------------------------------------------
 skus:
-  - {sku: KK-01-01,   name: Kopi Susu Gula Aren,           category: RTD bottle, size: 250 ml,     price: 17500,  hpp: 7000,  role: Hero,           launch: "2024-12-01", share_shopee: 0.22, share_tiktok: 0.21, units_per_order: 3.0, heavy: false}
-  - {sku: KK-01-02,   name: Kopi Susu Original,            category: RTD bottle, size: 250 ml,     price: 16500,  hpp: 6500,  role: Hero,           launch: "2024-12-01", share_shopee: 0.19, share_tiktok: 0.16, units_per_order: 3.0, heavy: false}
-  - {sku: KK-01-03,   name: Black Coffee (Americano),      category: RTD bottle, size: 250 ml,     price: 15000,  hpp: 5000,  role: Supporting,     launch: "2024-12-01", share_shopee: 0.10, share_tiktok: 0.05, units_per_order: 2.0, heavy: false}
-  - {sku: KK-01-04,   name: Cold Brew Original,            category: RTD bottle, size: 250 ml,     price: 23000,  hpp: 9000,  role: Premium,        launch: "2024-12-01", share_shopee: 0.09, share_tiktok: 0.04, units_per_order: 2.0, heavy: false}
+  - {sku: KK-01-01,   name: Kopi Susu Gula Aren,           category: RTD bottle, size: 250 ml,     price: 17500,  hpp: 7000,  role: Hero,           launch: "2024-11-01", share_shopee: 0.22, share_tiktok: 0.21, units_per_order: 3.0, heavy: false}
+  - {sku: KK-01-02,   name: Kopi Susu Original,            category: RTD bottle, size: 250 ml,     price: 16500,  hpp: 6500,  role: Hero,           launch: "2024-11-01", share_shopee: 0.19, share_tiktok: 0.16, units_per_order: 3.0, heavy: false}
+  - {sku: KK-01-03,   name: Black Coffee (Americano),      category: RTD bottle, size: 250 ml,     price: 15000,  hpp: 5000,  role: Supporting,     launch: "2024-11-01", share_shopee: 0.10, share_tiktok: 0.05, units_per_order: 2.0, heavy: false}
+  - {sku: KK-01-04,   name: Cold Brew Original,            category: RTD bottle, size: 250 ml,     price: 23000,  hpp: 9000,  role: Premium,        launch: "2024-11-01", share_shopee: 0.09, share_tiktok: 0.04, units_per_order: 2.0, heavy: false}
   - {sku: KK-01-05,   name: Kopi Susu Pandan,              category: RTD bottle, size: 250 ml,     price: 19500,  hpp: 7300,  role: Flavor variant, launch: "2025-06-01", share_shopee: 0.03, share_tiktok: 0.10, units_per_order: 2.0, heavy: false}
   - {sku: KK-01-06,   name: Caramel Latte,                 category: RTD bottle, size: 250 ml,     price: 20000,  hpp: 7500,  role: Flavor variant, launch: "2025-01-01", share_shopee: 0.04, share_tiktok: 0.09, units_per_order: 2.0, heavy: false}
   - {sku: KK-01-07,   name: Oat Milk Latte,                category: RTD bottle, size: 250 ml,     price: 27500,  hpp: 11000, role: New product,    launch: "2026-03-01", share_shopee: 0.02, share_tiktok: 0.07, units_per_order: 2.0, heavy: false}
-  - {sku: KK-02-01,   name: Arabika Gayo Beans,            category: Beans,      size: 200 g,      price: 99000,  hpp: 48000, role: Specialty,          launch: "2024-12-01", share_shopee: 0.10, share_tiktok: 0.03, units_per_order: 1.0, heavy: false,
+  - {sku: KK-02-01,   name: Arabika Gayo Beans,            category: Beans,      size: 200 g,      price: 99000,  hpp: 48000, role: Specialty,          launch: "2024-11-01", share_shopee: 0.10, share_tiktok: 0.03, units_per_order: 1.0, heavy: false,
      promo_discount: {aon: 0.05, payday: 0.08, double_date: 0.10}}
-  - {sku: KK-03-01,   name: Kopi Susu Gula Aren Sachet,    category: Instant,    size: 10 x 25 g,  price: 35000,  hpp: 13500, role: Supporting,     launch: "2024-12-01", share_shopee: 0.09, share_tiktok: 0.16, units_per_order: 1.5, heavy: false}
-  - {sku: KK-01-01x6, name: Kopi Susu Gula Aren 6-Pack,    category: Bundle,     size: 6 x 250 ml, price: 102000, hpp: 44000, role: Campaign bundle, launch: "2024-12-01", share_shopee: 0.07, share_tiktok: 0.05, units_per_order: 1.0, heavy: true}
-  - {sku: KK-01-02x6, name: Kopi Susu Original 6-Pack,     category: Bundle,     size: 6 x 250 ml, price: 96000,  hpp: 41000, role: Campaign bundle, launch: "2024-12-01", share_shopee: 0.05, share_tiktok: 0.04, units_per_order: 1.0, heavy: true}
+  - {sku: KK-03-01,   name: Kopi Susu Gula Aren Sachet,    category: Instant,    size: 10 x 25 g,  price: 35000,  hpp: 13500, role: Supporting,     launch: "2024-11-01", share_shopee: 0.09, share_tiktok: 0.16, units_per_order: 1.5, heavy: false}
+  - {sku: KK-01-01x6, name: Kopi Susu Gula Aren 6-Pack,    category: Bundle,     size: 6 x 250 ml, price: 102000, hpp: 44000, role: Campaign bundle, launch: "2024-11-01", share_shopee: 0.07, share_tiktok: 0.05, units_per_order: 1.0, heavy: true}
+  - {sku: KK-01-02x6, name: Kopi Susu Original 6-Pack,     category: Bundle,     size: 6 x 250 ml, price: 96000,  hpp: 41000, role: Campaign bundle, launch: "2024-11-01", share_shopee: 0.05, share_tiktok: 0.04, units_per_order: 1.0, heavy: true}
 
-# Phase 1b: media channels, adstock/saturation parameters, target true ROI
-channels: {}
+# ---------------------------------------------------------------------------
+# Phase 1b: data generator
+# All effects below are the TRUTH the models in Part 2 try to recover.
+# Media transformations follow PyMC-Marketing conventions: channel data is
+# max-abs scaled, then geometric adstock (normalised, l_max days), then
+# logistic saturation: (1 - exp(-lam*x)) / (1 + exp(-lam*x)).
+# beta (Rp/day at full saturation) is calibrated so that
+#   sum(incremental GMV) / sum(spend) = target_roas   (ads)
+#   mean daily incremental GMV          = target_incremental_gmv  (affiliate)
+# dashboard_roas = platform-attributed GMV / spend: deliberately inflated
+# because platforms credit ads with organic and affiliate sales.
+# ---------------------------------------------------------------------------
+media:
+  l_max: 21
+  shopee:
+    shopee_gmv_max:          {type: ad, alpha: 0.20, lam: 4.0, target_roas: 2.5, dashboard_roas: 6.0}
+    shopee_auto_ads:         {type: ad, alpha: 0.20, lam: 1.0, target_roas: 4.0, dashboard_roas: 5.5}
+    shopee_shop_live_ads:    {type: ad, alpha: 0.30, lam: 2.0, target_roas: 5.0, dashboard_roas: 7.0}
+    shopee_affiliate_videos: {type: affiliate, alpha: 0.60, lam: 2.0, target_incremental_gmv: 2000000,
+                              attributed_multiplier: 1.5, sample_cost_per_video: 40000}
+  tiktok:
+    tiktok_product_gmv_max:  {type: ad, alpha: 0.25, lam: 1.0, target_roas: 3.5, dashboard_roas: 7.0}
+    tiktok_live_gmv_max:     {type: ad, alpha: 0.30, lam: 2.0, target_roas: 2.0, dashboard_roas: 4.0}
+    tiktok_affiliate_videos: {type: affiliate, alpha: 0.60, lam: 3.0, target_incremental_gmv: 3000000,
+                              attributed_multiplier: 1.5, sample_cost_per_video: 40000}
 
-# Phase 1b: campaign calendar, promo rules, true control effects
-controls: {}
+# Spend / activity patterns (Rp per day unless stated). Deliberate variation so
+# the MMM can separate channels.
+spend_patterns:
+  shopee_gmv_max:       {level_range: [600000, 900000], block_days: [30, 60],
+                         multipliers: {twin_date: 2.5, pre_campaign: 1.8, payday: 1.3}, noise: 0.10}
+  shopee_auto_ads:      {budget_steps: [100000, 150000, 200000, 250000, 300000], block_days: [14, 42],
+                         utilisation: [0.85, 1.0], doubled_period: ["2025-08-01", "2025-09-15"]}
+  shopee_shop_live_ads: {level: 100000, noise: 0.25, off_period: ["2025-10-01", "2025-10-28"]}
+  shopee_affiliate_videos: {start_rate: 3.0, end_rate: 6.0, pre_campaign_multiplier: 1.8, pre_campaign_days: 5}
+  tiktok_product_gmv_max: {start_level: 300000, end_level: 900000,
+                           multipliers: {twin_date: 2.5, pre_campaign: 1.8, mid_month: 1.5, payday: 1.2},
+                           scale_up_period: ["2026-04-01", "2026-05-15"], scale_up_factor: 1.6, noise: 0.12}
+  tiktok_live_gmv_max:  {live_days_per_week: 4, level_range: [100000, 300000], off_period: ["2026-01-05", "2026-01-25"]}
+  tiktok_affiliate_videos: {start_rate: 6.0, end_rate: 14.0, pre_campaign_multiplier: 2.5, pre_campaign_days: 4}
+
+# Organic baseline and noise
+baseline:
+  shopee: {target_plain_day_gmv: 25000000, growth_2y: 0.20, seasonality_amplitude: 0.05}
+  tiktok: {target_plain_day_gmv: 12000000, growth_2y: 0.60, seasonality_amplitude: 0.05}
+noise_sd: 0.09          # share of expected daily GMV
+
+# Calendar and promotions
+controls:
+  calendar:
+    twin_dates: true                    # 1.1 ... 12.12
+    pre_campaign_days: 2                # H-2, H-1
+    post_campaign_days: 2               # H+1, H+2 (pull-forward dip)
+    payday_window: [25, 2]              # 25th to 2nd
+    mid_month_day: 15                   # TikTok only
+    ramadan:
+      - ["2025-03-01", "2025-03-30"]
+      - ["2026-02-18", "2026-03-19"]
+  promo:
+    payday_discount_share: 0.70         # share of payday windows with the payday store discount
+    low_discount_twin_dates: ["2025-03-03", "2025-05-05", "2026-06-06"]   # only 10% off
+    low_twin_discount: 0.10
+    brand_days: ["2025-04-20", "2025-07-20", "2025-10-20", "2026-01-20", "2026-04-20", "2026-07-20", "2026-10-20"]
+    brand_day_discount: 0.20
+    flash_sales_per_week: 1.5           # mostly outside campaigns
+    beans_discount_map: {0.08: 0.05, 0.15: 0.08, 0.20: 0.10}   # other depths: half the store discount
+  # True effects on daily store GMV (Rp)
+  effects:
+    shopee: {twin_date: 40000000, pre_campaign: 5000000, post_campaign: -4000000, payday: 3000000,
+             ramadan: 5000000, weekend: 2000000, mid_month: 0,
+             discount_per_pct: 400000, voucher_per_pct: 300000, flash_sale: 3000000}
+    tiktok: {twin_date: 25000000, pre_campaign: 4000000, post_campaign: -3000000, payday: 2000000,
+             ramadan: 3000000, weekend: 3000000, mid_month: 8000000,
+             discount_per_pct: 300000, voucher_per_pct: 200000, flash_sale: 2000000}
+
+# SKU mix of GMV: steady-state shares above; on twin dates the 6-packs sell more
+sku_mix:
+  six_pack_twin_date_multiplier: 2.0
+  daily_concentration: 400              # Dirichlet concentration (higher = less daily noise)
+
+# Share of GMV Max spend by SKU (product-level ads); remaining SKUs share the rest by sales
+gmv_max_spend_weight:
+  KK-01-07: 3.0                         # new product push: spend well above its sales share
+  KK-01-01x6: 1.5
+  KK-01-02x6: 1.5
+
+# How strongly each SKU converts through GMV Max, relative to its spend and sales
+# share (1 = average). Shapes dashboard ROAS per SKU; channel totals are unchanged.
+gmv_max_dashboard_multiplier:
+  KK-01-01: 1.15
+  KK-01-02: 1.10
+  KK-01-03: 0.90
+  KK-01-04: 1.00
+  KK-01-05: 0.95
+  KK-01-06: 0.95
+  KK-01-07: 0.80
+  KK-02-01: 0.60
+  KK-03-01: 1.05
+  KK-01-01x6: 1.20
+  KK-01-02x6: 1.20
