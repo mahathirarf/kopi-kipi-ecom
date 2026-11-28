@@ -19,7 +19,7 @@ Kopi Kipi is not a real brand, and **all data in this repository is synthetic**.
 - Period: 2 years of daily data (29 Nov 2024 – 28 Nov 2026)
 - Products: 10 SKUs across ready-to-drink bottles, instant sachets, beans, and bundles
 - Platforms: Shopee and TikTok Shop, modelled separately
-- Platform fees follow the real Shopee and TikTok Shop fee structures at the time of writing
+- Platform fees follow the real Shopee and TikTok Shop fee structures as of November 2026, applied to the whole period as a simplification. Every fee, whether it is mandatory or optional, and its source is listed in [docs/fee_assumptions.md](docs/fee_assumptions.md)
 
 The generated data is committed under `data/`, so the notebooks can be opened without running the generator. To regenerate it, see [How to run](#how-to-run).
 
@@ -28,8 +28,10 @@ The generated data is committed under `data/`, so the notebooks can be opened wi
 ```
 kopi-kipi-ecom/
 ├── config/kopikipi_config.yaml   # SKUs, fees, true effects, random seed
+├── docs/fee_assumptions.md       # platform fees, assumptions and sources
 ├── src/
 │   ├── generate_data.py          # config -> synthetic data
+│   ├── unit_economics.py         # margins and break-even ROAS per SKU
 │   └── utils.py                  # shared helpers (paths, formatting)
 ├── data/
 │   ├── raw/                      # daily data per SKU per platform

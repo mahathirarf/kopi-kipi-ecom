@@ -1,5 +1,8 @@
 # Kopi Kipi synthetic data world: single source of truth for the generator.
-# Sections are filled in Phase 1 (data). Values here are FICTIONAL.
+# Kopi Kipi is FICTIONAL. Platform fees mirror the real Shopee / TikTok Shop
+# structures as of November 2026 (see docs/fee_assumptions.md for sources).
+# Simplification: the November 2026 fee structure is applied to the whole
+# data period, although the platforms changed fees several times in 2026.
 
 seed: 42
 
@@ -9,14 +12,68 @@ period:
 
 platforms: [shopee, tiktok]
 
-# Phase 1: SKU list (price, HPP, gross margin, sales share, launch date)
-skus: []
+# ---------------------------------------------------------------------------
+# Platform fees (non-mall store, food & beverage category)
+# rate      = share of the seller's net price (after seller-funded discount/voucher)
+# cap_item  = maximum fee per item (Rp), null = no cap
+# per_order = fixed Rp per completed order
+# used      = included in Kopi Kipi's unit economics
+# ---------------------------------------------------------------------------
+fees:
+  shopee:
+    admin_fee:            {type: mandatory, rate: 0.100, cap_item: null, used: true}
+    order_processing_fee: {type: mandatory, per_order: 1250, used: true}
+    free_shipping_xtra:   {type: optional,  rate: 0.080, cap_item: 40000, used: true}
+    promo_xtra:           {type: optional,  rate: 0.045, cap_item: null, used: true, verified: false}
+    promo_xtra_plus:      {type: optional,  rate: 0.065, cap_item: 80000, used: false, note: seasonal events only}
+    live_xtra:            {type: optional,  rate: 0.030, cap_item: 20000, used: false, note: live vouchers only}
+    spaylater_xtra:       {type: optional,  rate: 0.025, used: false, note: 0% instalments, not relevant at this price}
+    pre_order_fee:        {type: optional,  rate: 0.030, used: false, note: products are ready stock}
+  tiktok:
+    platform_commission:  {type: mandatory, rate: 0.095, cap_item: null, used: true, verified: false}
+    dynamic_commission:   {type: mandatory, rate: 0.065, cap_item: 60000, used: true}
+    order_processing_fee: {type: mandatory, per_order: 1250, used: true}
+    logistics_service_fee: {type: mandatory, per_order: 2000, per_order_heavy: 3000, used: true,
+                            note: "assumed Java-to-Java average; heavy = orders above ~1 kg"}
+    failed_delivery_return_fee: {type: mandatory, per_event: 5000, event_rate: 0.01, used: true,
+                                 note: "Rp5,000 penalty x 1% of orders = Rp50 per order"}
+    mall_payment_fee:     {type: mandatory_mall_only, rate: 0.018, cap_item: 50000, used: false}
+    growth_xtra:          {type: optional, rate_range: [0.02, 0.04], used: false, note: net cost unclear}
+    gmv_max_commission_discount: {type: optional_discount, used: false, note: discount size unknown}
 
-# Phase 1: platform fee structures (checked against official sources)
-fees: {}
+# Affiliate commission: set by the seller, paid only on affiliate-driven sales
+affiliate_commission:
+  shopee: 0.10
+  tiktok: 0.12
 
-# Phase 1: media channels, adstock/saturation parameters, target true ROI
+# Seller-funded promo depth used for unit economics (midpoints of the promo design)
+promo_scenarios:
+  normal:   {discount_pct: 0.075, voucher_pct: 0.025}
+  campaign: {discount_pct: 0.200, voucher_pct: 0.075}
+
+# ---------------------------------------------------------------------------
+# SKUs (fictional). hpp = price x (1 - gross_margin).
+# Gross margins raised from the first draft (35-55%) to 52-65% in Phase 1a:
+# with real 2026 marketplace fees the draft margins made most SKUs
+# loss-making in every campaign.
+# share_* = steady-state share of platform GMV after launch.
+# units_per_order = average items of this SKU per order (fixed per-order fees
+# are spread over these items; orders are treated as single-SKU).
+# ---------------------------------------------------------------------------
+skus:
+  - {sku: KK-RTD-001, name: Kopi Susu Gula Aren,        category: RTD bottle, size: 250 ml,     price: 15000, gross_margin: 0.62, role: Hero,            launch: "2024-12-01", share_shopee: 0.22, share_tiktok: 0.21, units_per_order: 3.0, heavy: false}
+  - {sku: KK-RTD-002, name: Kopi Susu Original,         category: RTD bottle, size: 250 ml,     price: 14000, gross_margin: 0.62, role: Hero,            launch: "2024-12-01", share_shopee: 0.19, share_tiktok: 0.16, units_per_order: 3.0, heavy: false}
+  - {sku: KK-RTD-003, name: Black Coffee (Americano),   category: RTD bottle, size: 250 ml,     price: 13000, gross_margin: 0.65, role: Supporting,      launch: "2024-12-01", share_shopee: 0.10, share_tiktok: 0.05, units_per_order: 2.0, heavy: false}
+  - {sku: KK-RTD-004, name: Cold Brew Original,         category: RTD bottle, size: 250 ml,     price: 22000, gross_margin: 0.60, role: Premium,         launch: "2024-12-01", share_shopee: 0.09, share_tiktok: 0.04, units_per_order: 2.0, heavy: false}
+  - {sku: KK-RTD-005, name: Kopi Susu Pandan,           category: RTD bottle, size: 250 ml,     price: 16000, gross_margin: 0.60, role: Flavor variant,  launch: "2025-06-01", share_shopee: 0.03, share_tiktok: 0.10, units_per_order: 2.0, heavy: false}
+  - {sku: KK-RTD-006, name: Caramel Latte,              category: RTD bottle, size: 250 ml,     price: 17000, gross_margin: 0.60, role: Flavor variant,  launch: "2025-01-01", share_shopee: 0.04, share_tiktok: 0.09, units_per_order: 2.0, heavy: false}
+  - {sku: KK-RTD-007, name: Oat Milk Latte,             category: RTD bottle, size: 250 ml,     price: 20000, gross_margin: 0.55, role: New product,     launch: "2026-03-01", share_shopee: 0.02, share_tiktok: 0.07, units_per_order: 2.0, heavy: false}
+  - {sku: KK-SCH-008, name: Kopi Susu Gula Aren Sachet, category: Instant,    size: 10 x 25 g,  price: 35000, gross_margin: 0.62, role: Supporting,      launch: "2024-12-01", share_shopee: 0.09, share_tiktok: 0.16, units_per_order: 1.5, heavy: false}
+  - {sku: KK-BNS-009, name: Arabika Gayo Beans,         category: Beans,      size: 200 g,      price: 85000, gross_margin: 0.55, role: Niche,           launch: "2024-12-01", share_shopee: 0.10, share_tiktok: 0.03, units_per_order: 1.0, heavy: false}
+  - {sku: KK-BDL-010, name: Bundle Mix 6 Bottles,       category: Bundle,     size: 6 x 250 ml, price: 85000, gross_margin: 0.52, role: Campaign bundle, launch: "2024-12-01", share_shopee: 0.12, share_tiktok: 0.09, units_per_order: 1.0, heavy: true}
+
+# Phase 1b: media channels, adstock/saturation parameters, target true ROI
 channels: {}
 
-# Phase 1: campaign calendar, promo rules, true control effects
+# Phase 1b: campaign calendar, promo rules, true control effects
 controls: {}
