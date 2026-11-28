@@ -1,0 +1,7 @@
+platform,scenario,cm_pct_weighted,bep_roas,target_roas
+shopee,aon,0.2699,3.71,4.452
+shopee,double_date,0.168,5.95,7.14
+shopee,payday,0.217,4.61,5.532
+tiktok,aon,0.2923,3.42,4.104
+tiktok,double_date,0.1778,5.62,6.744
+tiktok,payday,0.233,4.29,5.148
