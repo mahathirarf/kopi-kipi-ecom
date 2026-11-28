@@ -1,0 +1,22 @@
+# Kopi Kipi synthetic data world: single source of truth for the generator.
+# Sections are filled in Phase 1 (data). Values here are FICTIONAL.
+
+seed: 42
+
+period:
+  start: "2024-11-29"
+  end: "2026-11-28"
+
+platforms: [shopee, tiktok]
+
+# Phase 1: SKU list (price, HPP, gross margin, sales share, launch date)
+skus: []
+
+# Phase 1: platform fee structures (checked against official sources)
+fees: {}
+
+# Phase 1: media channels, adstock/saturation parameters, target true ROI
+channels: {}
+
+# Phase 1: campaign calendar, promo rules, true control effects
+controls: {}
