@@ -1,0 +1,48 @@
+check,value,expected,pass
+shopee: days covered,730.0,730,True
+"shopee: no missing values (store, SKU)",0.0,0,True
+"shopee: no negative GMV, spend or units",0.0,0,True
+"shopee: SKU GMV sums to store GMV (max abs diff, Rp)",0.03,< 1,True
+"shopee: truth components sum to GMV (max abs diff, Rp)",0.02,< 1,True
+shopee: shopee_gmv_max true ROAS,2.5,2.5,True
+shopee: shopee_gmv_max dashboard ROAS,6.0,6.0,True
+shopee: shopee_gmv_max dashboard ROAS > true ROAS,2.4,> 1,True
+shopee: shopee_auto_ads true ROAS,4.0,4.0,True
+shopee: shopee_auto_ads dashboard ROAS,5.5,5.5,True
+shopee: shopee_auto_ads dashboard ROAS > true ROAS,1.38,> 1,True
+shopee: shopee_shop_live_ads true ROAS,5.0,5.0,True
+shopee: shopee_shop_live_ads dashboard ROAS,7.0,7.0,True
+shopee: shopee_shop_live_ads dashboard ROAS > true ROAS,1.4,> 1,True
+shopee: shopee_affiliate_videos mean incremental GMV per day,2000000.0,2000000,True
+shopee: days where platform-attributed GMV > total GMV,0.0,0,True
+"shopee: expected plain-day GMV, first 90 days",25003514.0,25000000,True
+shopee: noise as share of expected GMV (sd),0.0889,0.09,True
+"shopee: SKU GMV mix vs config (max abs gap, non-twin days since Jun 2026)",0.0016,< 0.01,True
+shopee: SKU-days with contribution before ads <= 0,0.0,0,True
+shopee: SKU-days loss-making after affiliate commission,0.0,0,True
+shopee: shop+live ads switched off 1-28 Oct 2025 (spend),0.0,0,True
+shopee: auto ads doubled Aug-mid Sep 2025 (ratio vs last week of Jul),2.03,~2,True
+"shopee: corr(twin_date, discount_pct)",0.484,< 0.95,True
+"shopee: corr(payday, discount_pct)",0.59,< 0.95,True
+tiktok: days covered,730.0,730,True
+"tiktok: no missing values (store, SKU)",0.0,0,True
+"tiktok: no negative GMV, spend or units",0.0,0,True
+"tiktok: SKU GMV sums to store GMV (max abs diff, Rp)",0.03,< 1,True
+"tiktok: truth components sum to GMV (max abs diff, Rp)",0.02,< 1,True
+tiktok: tiktok_product_gmv_max true ROAS,3.5,3.5,True
+tiktok: tiktok_product_gmv_max dashboard ROAS,7.0,7.0,True
+tiktok: tiktok_product_gmv_max dashboard ROAS > true ROAS,2.0,> 1,True
+tiktok: tiktok_live_gmv_max true ROAS,2.0,2.0,True
+tiktok: tiktok_live_gmv_max dashboard ROAS,4.0,4.0,True
+tiktok: tiktok_live_gmv_max dashboard ROAS > true ROAS,2.0,> 1,True
+tiktok: tiktok_affiliate_videos mean incremental GMV per day,3000000.0,3000000,True
+tiktok: days where platform-attributed GMV > total GMV,0.0,0,True
+"tiktok: expected plain-day GMV, first 90 days",12000000.0,12000000,True
+tiktok: noise as share of expected GMV (sd),0.0919,0.09,True
+"tiktok: SKU GMV mix vs config (max abs gap, non-twin days since Jun 2026)",0.0018,< 0.01,True
+tiktok: SKU-days with contribution before ads <= 0,0.0,0,True
+tiktok: SKU-days loss-making after affiliate commission,0.0,0,True
+tiktok: LIVE GMV Max off 5-25 Jan 2026 (spend),0.0,0,True
+tiktok: LIVE GMV Max active days per week,3.83,~4,True
+"tiktok: corr(twin_date, discount_pct)",0.484,< 0.95,True
+"tiktok: corr(payday, discount_pct)",0.59,< 0.95,True
