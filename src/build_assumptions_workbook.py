@@ -44,7 +44,7 @@ FEE_ROWS = [
     ("shopee", "free_shipping_xtra", "Free Shipping XTRA (Gratis Ongkir XTRA)",
      "Shopee subsidises buyer shipping; charged on every completed order.", "S2"),
     ("shopee", "promo_xtra", "Promo XTRA",
-     "Shopee co-funds cashback / vouchers; charged on every completed order. Rate unverified.", "S3"),
+     "Shopee co-funds cashback / vouchers; charged on every completed order. Rate confirmed in Seller Centre.", "Seller Centre"),
     ("shopee", "promo_xtra_plus", "Promo XTRA+",
      "Seasonal higher-subsidy version (e.g. Eid). Not joined.", "S3"),
     ("shopee", "live_xtra", "Shopee Live XTRA",
@@ -56,7 +56,7 @@ FEE_ROWS = [
     ("shopee", "packing_material", "Packing material",
      "Seller cost: box, bubble wrap, tape. Not a platform fee.", "Assumption"),
     ("tiktok", "platform_commission", "Platform commission",
-     "TikTok's main commission; non-mall 2.5-10%, most 9-10%. Coffee rate unverified.", "S7"),
+     "TikTok's main commission; non-mall 2.5-10%, most 9-10%. Coffee rate confirmed in Seller Center.", "S7, Seller Center"),
     ("tiktok", "dynamic_commission", "Dynamic commission",
      "Charged on every shipped order; funds free shipping and cashback. Cap Rp60,000/item.", "S6"),
     ("tiktok", "order_processing_fee", "Order processing fee",
@@ -164,7 +164,7 @@ def build(config: dict) -> Workbook:
         ("Orders are treated as single-SKU; fixed per-order costs are spread over units_per_order.", BLACK),
         ("Per-item fee caps are listed but never bind at these prices, so % fees are applied without caps.", BLACK),
         ("RTD bottles are shelf-stable (UHT + aseptic) from a contract manufacturer; HPP values are estimates.", BLACK),
-        ("Two rates are unverified: Shopee Promo XTRA (4.5%) and TikTok platform commission for coffee (9.5%).", BLACK),
+        ("Shopee Promo XTRA (4.5%) and TikTok platform commission for coffee (9.5%) were confirmed in Seller Centre / Seller Center by the author.", BLACK),
     ]
     for i, (text, font) in enumerate(lines, start=1):
         c = ws.cell(row=i, column=1, value=text)
@@ -204,9 +204,9 @@ def build(config: dict) -> Workbook:
         _set(ws, f"J{r}", "Yes" if f.get("used") else "No", BLUE)
         ws.cell(row=r, column=11, value=desc).font = BLACK
         ws.cell(row=r, column=12, value=src).font = BLACK
-        if f.get("verified") is False:
-            ws[f"D{r}"].fill = KEY_FILL
-            ws[f"D{r}"].comment = Comment("Unverified: could not confirm from an official source.", "Kopi Kipi")
+        if f.get("source") == "seller_centre":
+            ws[f"D{r}"].comment = Comment("Confirmed in Shopee Seller Centre / TikTok Shop Seller Center by the author.",
+                                          "Kopi Kipi")
         r += 1
     last_fee = r - 1
     # affiliate commission rows

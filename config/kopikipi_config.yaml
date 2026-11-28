@@ -29,14 +29,14 @@ fees:
     admin_fee:            {type: mandatory, rate: 0.100, cap_item: null, used: true}
     order_processing_fee: {type: mandatory, per_order: 1250, used: true}
     free_shipping_xtra:   {type: optional,  rate: 0.080, cap_item: 40000, used: true}
-    promo_xtra:           {type: optional,  rate: 0.045, cap_item: null, used: true, verified: false}
+    promo_xtra:           {type: optional,  rate: 0.045, cap_item: null, used: true, source: seller_centre}
     promo_xtra_plus:      {type: optional,  rate: 0.065, cap_item: 80000, used: false, note: seasonal events only}
     live_xtra:            {type: optional,  rate: 0.030, cap_item: 20000, used: false, note: live vouchers only}
     spaylater_xtra:       {type: optional,  rate: 0.025, used: false, note: 0% instalments, not relevant at this price}
     pre_order_fee:        {type: optional,  rate: 0.030, used: false, note: products are ready stock}
     packing_material:     {type: seller_cost, per_order: 1500, per_order_heavy: 2500, used: true, note: "box, bubble wrap, tape; not a platform fee"}
   tiktok:
-    platform_commission:  {type: mandatory, rate: 0.095, cap_item: null, used: true, verified: false}
+    platform_commission:  {type: mandatory, rate: 0.095, cap_item: null, used: true, source: seller_centre}
     dynamic_commission:   {type: mandatory, rate: 0.065, cap_item: 60000, used: true}
     order_processing_fee: {type: mandatory, per_order: 1250, used: true}
     logistics_service_fee: {type: mandatory, per_order: 2000, per_order_heavy: 3000, used: true,

@@ -7,7 +7,7 @@ Kopi Kipi is a fictional brand, but its marketplace fees follow the **real fee s
 - **One fee structure for the whole data period.** Both platforms changed their fees several times in 2026 (Shopee in January and May, TikTok Shop in February, May and September). The November 2026 structure is applied to every day from Nov 2024 to Nov 2026.
 - **Single-SKU orders.** Fixed per-order fees are spread over the average number of units of one SKU per order (`units_per_order`).
 - **No small-business (UMKM) fee discount.** Some local small sellers now qualify for a 50% admin fee discount; Kopi Kipi is assumed not to.
-- Two rates could not be confirmed from official sources and are marked `verified: false` in the config: Shopee Promo XTRA (4.5%) and the TikTok Shop platform commission for the coffee sub-category (9.5%).
+- Two rates are not published in the news sources below and were confirmed against Shopee Seller Centre and TikTok Shop Seller Center by the author: Shopee Promo XTRA (4.5%) and the TikTok Shop platform commission for the coffee sub-category (9.5%). They are marked `source: seller_centre` in the config.
 
 ## Shopee
 
@@ -16,7 +16,7 @@ Kopi Kipi is a fictional brand, but its marketplace fees follow the **real fee s
 | Admin fee | Mandatory | 10% of net price | Yes | Shopee's main commission on every sale. Rate depends on product category; FMCG and food fall into Category A (10%). |
 | Order processing fee | Mandatory | Rp1,250 per order | Yes | Flat fee per completed order, regardless of order value or number of items. |
 | Free Shipping XTRA (Gratis Ongkir XTRA) | Optional | 8% of net price, max Rp40,000 per item | Yes | Shopee subsidises the buyer's shipping and the product gets a free-shipping label. Charged on every completed order, not only orders that use the shipping voucher. |
-| Promo XTRA | Optional | ~4.5% of net price (unverified) | Yes | Shopee co-funds cashback/vouchers for buyers and the product gets a promo label. Charged on every completed order. |
+| Promo XTRA | Optional | 4.5% of net price (Seller Centre) | Yes | Shopee co-funds cashback/vouchers for buyers and the product gets a promo label. Charged on every completed order. |
 | Promo XTRA+ | Optional (seasonal) | 6.5%, max Rp80,000 | No | Higher-subsidy version for big events (e.g. Eid). Noted in Part 1 as an extra BEP increase during those events. |
 | Shopee Live XTRA | Optional | 3%, max Rp20,000 | No | Subsidised vouchers for purchases during live streams. Organic live is not modelled. |
 | SPayLater XTRA 0% | Optional | 2.5–4% | No | Seller covers interest so buyers can pay in 0% instalments. Not relevant at these price points. |
@@ -27,7 +27,7 @@ Kopi Kipi is a fictional brand, but its marketplace fees follow the **real fee s
 
 | Fee | Type | Rate / amount | Used | What it is |
 |---|---|---|---|---|
-| Platform commission | Mandatory | 9.5% of net price (unverified) | Yes | TikTok's main commission. Non-mall range is 2.5–10%, most categories 9–10%. |
+| Platform commission | Mandatory | 9.5% of net price (Seller Center, coffee) | Yes | TikTok's main commission. Non-mall range is 2.5–10%, most categories 9–10%. |
 | Dynamic commission | Mandatory | 6.5% (food & beverage), max Rp60,000 per item | Yes | Charged on every shipped order. Funds basic promotion benefits such as free shipping and cashback bonuses, so it plays the role of Shopee's optional XTRA programmes but cannot be switched off. |
 | Order processing fee | Mandatory | Rp1,250 per order | Yes | Flat fee per shipped order; not refunded if the order is later returned. |
 | Logistics service fee | Mandatory | Rp2,000 per order (Rp3,000 for heavy orders), assumed | Yes | Introduced 1 May 2026. Charged to the seller as a share of the buyer's shipping cost, capped at about Rp5,055 per order; Java-to-Java standard shipping is roughly Rp260–3,000. Not shown to buyers. Shopee's equivalent seller-side shipping cost is the optional Free Shipping XTRA. |
