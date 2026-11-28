@@ -17,7 +17,7 @@ The three parts connect: the break-even ROAS from Part 1 is compared with the in
 Kopi Kipi is not a real brand, and **all data in this repository is synthetic**. It is generated from known "true" effects (ad response curves, carry-over, campaign and promo effects), which means the models can be checked against the truth. That is something real-world data never allows.
 
 - Period: 2 years of daily data (29 Nov 2024 – 28 Nov 2026)
-- Products: 10 SKUs across ready-to-drink bottles, instant sachets, beans, and bundles
+- Products: 11 SKUs across shelf-stable ready-to-drink bottles, an instant sachet, roasted beans, and 6-packs
 - Platforms: Shopee and TikTok Shop, modelled separately
 - Platform fees follow the real Shopee and TikTok Shop fee structures as of November 2026, applied to the whole period as a simplification. Every fee, whether it is mandatory or optional, and its source is listed in [docs/fee_assumptions.md](docs/fee_assumptions.md)
 

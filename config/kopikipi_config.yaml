@@ -46,31 +46,41 @@ affiliate_commission:
   shopee: 0.10
   tiktok: 0.12
 
-# Seller-funded promo depth used for unit economics (midpoints of the promo design)
+# Seller-funded promo depth per promo period.
+# discount = store discount shown as a crossed-out price; voucher = seller voucher on top.
 promo_scenarios:
-  normal:   {discount_pct: 0.075, voucher_pct: 0.025}
-  campaign: {discount_pct: 0.200, voucher_pct: 0.075}
+  aon:         {label: Always-on,   discount_pct: 0.08, voucher_pct: 0.025}
+  payday:      {label: Payday,      discount_pct: 0.15, voucher_pct: 0.050}
+  double_date: {label: Double date, discount_pct: 0.20, voucher_pct: 0.075}
+
+# Target contribution margin used to derive minimum prices
+target_cm:
+  aon: 0.30
+  double_date: 0.15
 
 # ---------------------------------------------------------------------------
-# SKUs (fictional). hpp = price x (1 - gross_margin).
-# Gross margins raised from the first draft (35-55%) to 52-65% in Phase 1a:
-# with real 2026 marketplace fees the draft margins made most SKUs
-# loss-making in every campaign.
+# SKUs (fictional). SKU codes: KK-01-XX bottles, KK-02-XX beans,
+# KK-03-XX instant sachets, KK-01-XXx6 six-packs of one bottle variant.
+# Production: RTD bottles are shelf-stable (UHT + aseptic filling) made by a
+# contract manufacturer; hpp = contract price per unit incl. packaging and
+# inbound freight (estimates, Phase 1a).
+# price = list price (harga asli / crossed-out price).
 # share_* = steady-state share of platform GMV after launch.
 # units_per_order = average items of this SKU per order (fixed per-order fees
 # are spread over these items; orders are treated as single-SKU).
 # ---------------------------------------------------------------------------
 skus:
-  - {sku: KK-RTD-001, name: Kopi Susu Gula Aren,        category: RTD bottle, size: 250 ml,     price: 15000, gross_margin: 0.62, role: Hero,            launch: "2024-12-01", share_shopee: 0.22, share_tiktok: 0.21, units_per_order: 3.0, heavy: false}
-  - {sku: KK-RTD-002, name: Kopi Susu Original,         category: RTD bottle, size: 250 ml,     price: 14000, gross_margin: 0.62, role: Hero,            launch: "2024-12-01", share_shopee: 0.19, share_tiktok: 0.16, units_per_order: 3.0, heavy: false}
-  - {sku: KK-RTD-003, name: Black Coffee (Americano),   category: RTD bottle, size: 250 ml,     price: 13000, gross_margin: 0.65, role: Supporting,      launch: "2024-12-01", share_shopee: 0.10, share_tiktok: 0.05, units_per_order: 2.0, heavy: false}
-  - {sku: KK-RTD-004, name: Cold Brew Original,         category: RTD bottle, size: 250 ml,     price: 22000, gross_margin: 0.60, role: Premium,         launch: "2024-12-01", share_shopee: 0.09, share_tiktok: 0.04, units_per_order: 2.0, heavy: false}
-  - {sku: KK-RTD-005, name: Kopi Susu Pandan,           category: RTD bottle, size: 250 ml,     price: 16000, gross_margin: 0.60, role: Flavor variant,  launch: "2025-06-01", share_shopee: 0.03, share_tiktok: 0.10, units_per_order: 2.0, heavy: false}
-  - {sku: KK-RTD-006, name: Caramel Latte,              category: RTD bottle, size: 250 ml,     price: 17000, gross_margin: 0.60, role: Flavor variant,  launch: "2025-01-01", share_shopee: 0.04, share_tiktok: 0.09, units_per_order: 2.0, heavy: false}
-  - {sku: KK-RTD-007, name: Oat Milk Latte,             category: RTD bottle, size: 250 ml,     price: 20000, gross_margin: 0.55, role: New product,     launch: "2026-03-01", share_shopee: 0.02, share_tiktok: 0.07, units_per_order: 2.0, heavy: false}
-  - {sku: KK-SCH-008, name: Kopi Susu Gula Aren Sachet, category: Instant,    size: 10 x 25 g,  price: 35000, gross_margin: 0.62, role: Supporting,      launch: "2024-12-01", share_shopee: 0.09, share_tiktok: 0.16, units_per_order: 1.5, heavy: false}
-  - {sku: KK-BNS-009, name: Arabika Gayo Beans,         category: Beans,      size: 200 g,      price: 85000, gross_margin: 0.55, role: Niche,           launch: "2024-12-01", share_shopee: 0.10, share_tiktok: 0.03, units_per_order: 1.0, heavy: false}
-  - {sku: KK-BDL-010, name: Bundle Mix 6 Bottles,       category: Bundle,     size: 6 x 250 ml, price: 85000, gross_margin: 0.52, role: Campaign bundle, launch: "2024-12-01", share_shopee: 0.12, share_tiktok: 0.09, units_per_order: 1.0, heavy: true}
+  - {sku: KK-01-01,   name: Kopi Susu Gula Aren,           category: RTD bottle, size: 250 ml,     price: 17500,  hpp: 7000,  role: Hero,           launch: "2024-12-01", share_shopee: 0.22, share_tiktok: 0.21, units_per_order: 3.0, heavy: false}
+  - {sku: KK-01-02,   name: Kopi Susu Original,            category: RTD bottle, size: 250 ml,     price: 16500,  hpp: 6500,  role: Hero,           launch: "2024-12-01", share_shopee: 0.19, share_tiktok: 0.16, units_per_order: 3.0, heavy: false}
+  - {sku: KK-01-03,   name: Black Coffee (Americano),      category: RTD bottle, size: 250 ml,     price: 14000,  hpp: 5000,  role: Supporting,     launch: "2024-12-01", share_shopee: 0.10, share_tiktok: 0.05, units_per_order: 2.0, heavy: false}
+  - {sku: KK-01-04,   name: Cold Brew Original,            category: RTD bottle, size: 250 ml,     price: 23000,  hpp: 9000,  role: Premium,        launch: "2024-12-01", share_shopee: 0.09, share_tiktok: 0.04, units_per_order: 2.0, heavy: false}
+  - {sku: KK-01-05,   name: Kopi Susu Pandan,              category: RTD bottle, size: 250 ml,     price: 18500,  hpp: 7300,  role: Flavor variant, launch: "2025-06-01", share_shopee: 0.03, share_tiktok: 0.10, units_per_order: 2.0, heavy: false}
+  - {sku: KK-01-06,   name: Caramel Latte,                 category: RTD bottle, size: 250 ml,     price: 19000,  hpp: 7500,  role: Flavor variant, launch: "2025-01-01", share_shopee: 0.04, share_tiktok: 0.09, units_per_order: 2.0, heavy: false}
+  - {sku: KK-01-07,   name: Oat Milk Latte,                category: RTD bottle, size: 250 ml,     price: 27500,  hpp: 11000, role: New product,    launch: "2026-03-01", share_shopee: 0.02, share_tiktok: 0.07, units_per_order: 2.0, heavy: false}
+  - {sku: KK-02-01,   name: Arabika Gayo Beans,            category: Beans,      size: 200 g,      price: 89000,  hpp: 50000, role: Niche,          launch: "2024-12-01", share_shopee: 0.10, share_tiktok: 0.03, units_per_order: 1.0, heavy: false}
+  - {sku: KK-03-01,   name: Kopi Susu Gula Aren Sachet,    category: Instant,    size: 10 x 25 g,  price: 35000,  hpp: 13500, role: Supporting,     launch: "2024-12-01", share_shopee: 0.09, share_tiktok: 0.16, units_per_order: 1.5, heavy: false}
+  - {sku: KK-01-01x6, name: Kopi Susu Gula Aren 6-Pack,    category: Bundle,     size: 6 x 250 ml, price: 99000,  hpp: 44000, role: Campaign bundle, launch: "2024-12-01", share_shopee: 0.07, share_tiktok: 0.05, units_per_order: 1.0, heavy: true}
+  - {sku: KK-01-02x6, name: Kopi Susu Original 6-Pack,     category: Bundle,     size: 6 x 250 ml, price: 93000,  hpp: 41000, role: Campaign bundle, launch: "2024-12-01", share_shopee: 0.05, share_tiktok: 0.04, units_per_order: 1.0, heavy: true}
 
 # Phase 1b: media channels, adstock/saturation parameters, target true ROI
 channels: {}

@@ -1,5 +1,7 @@
 platform,scenario,cm_pct_weighted,bep_roas
-shopee,campaign,0.1841,5.43
-shopee,normal,0.299,3.34
-tiktok,campaign,0.1821,5.49
-tiktok,normal,0.31,3.23
+shopee,aon,0.2867,3.49
+shopee,double_date,0.1827,5.47
+shopee,payday,0.2324,4.3
+tiktok,aon,0.3154,3.17
+tiktok,double_date,0.2039,4.9
+tiktok,payday,0.2574,3.88

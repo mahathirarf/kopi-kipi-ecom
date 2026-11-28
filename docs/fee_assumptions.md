@@ -47,14 +47,15 @@ Kopi Kipi is a fictional brand, but its marketplace fees follow the **real fee s
 | Fixed fees per order | Rp1,250 | ≈Rp3,300 |
 | Affiliate commission (affiliate sales only) | 10% | 12% |
 
-Shopee charges more as a percentage; TikTok charges more per order. Cheap single bottles are therefore relatively more expensive to sell on TikTok, while high-priced items such as the bundle are cheaper to sell there.
+Shopee charges more as a percentage; TikTok charges more per order. Cheap single bottles are therefore relatively more expensive to sell on TikTok, while high-priced items such as the 6-packs are cheaper to sell there.
 
 ## How fees enter break-even ROAS
 
 For each SKU, platform and promo scenario (per unit, in Rp):
 
 ```
-net_price     = list_price × (1 − discount − voucher)      # what the buyer pays = GMV base
+promo_price   = list_price × (1 − store discount), rounded to Rp100   # price in the promo plan
+net_price     = promo_price × (1 − seller voucher)                    # what the buyer pays = GMV base
 fees          = net_price × percentage fees + fixed per-order fees / units_per_order
 contribution  = net_price − HPP − fees
 CM%           = contribution / net_price
@@ -63,33 +64,62 @@ BEP ROAS      = 1 / CM%
 
 Platform-attributed ROAS is GMV ÷ ad spend, and GMV is what the buyer pays, so the margin is measured against the same base. Ad-driven sales do not pay affiliate commission, so BEP ROAS for ads uses the direct contribution; the margin on affiliate sales is reported separately.
 
-Promo scenarios (seller-funded): **normal** = 7.5% discount + 2.5% voucher; **campaign** = 20% discount + 7.5% voucher.
+Promo periods (seller-funded): store discount shown as a crossed-out price, plus a seller voucher on top.
+
+| Period | Store discount | Seller voucher |
+|---|---|---|
+| AON (always-on) | 8% | 2.5% |
+| Payday (25th–2nd) | 15% | 5% |
+| Double date (e.g. 11.11, 12.12) | 20% | 7.5% |
+
+## Product and cost assumptions
+
+- RTD bottles are **shelf-stable** (UHT + aseptic filling) and made by a **contract manufacturer**, so they ship nationwide by regular courier with no cold chain. HPP is the contract price per unit including packaging and inbound freight. These are estimates, not supplier quotes.
+- List prices were set **top-down**: high enough that, after discount, voucher, platform fees and HPP, the contribution margin stays at about **30% on AON days** and at least **15% on double-date days**. Minimum prices per SKU are in [`results/minimum_price.csv`](../results/minimum_price.csv).
+- Two deliberate exceptions: **Arabika Gayo beans** (market price caps it near Rp89,000, so its margin is thin and it loses money at double-date depth) and the **6-packs** (priced about 6% below six single bottles, so margin sits slightly below target).
+
+## Promo plan
+
+| SKU | SKU name | Harga asli | AON (−8%) | Payday (−15%) | Double date (−20%) |
+|---|---|---|---|---|---|
+| KK-01-01 | Kopi Susu Gula Aren | 17.500 | 16.100 | 14.900 | 14.000 |
+| KK-01-02 | Kopi Susu Original | 16.500 | 15.200 | 14.000 | 13.200 |
+| KK-01-03 | Black Coffee (Americano) | 14.000 | 12.900 | 11.900 | 11.200 |
+| KK-01-04 | Cold Brew Original | 23.000 | 21.200 | 19.600 | 18.400 |
+| KK-01-05 | Kopi Susu Pandan | 18.500 | 17.000 | 15.700 | 14.800 |
+| KK-01-06 | Caramel Latte | 19.000 | 17.500 | 16.200 | 15.200 |
+| KK-01-07 | Oat Milk Latte | 27.500 | 25.300 | 23.400 | 22.000 |
+| KK-02-01 | Arabika Gayo Beans | 89.000 | 81.900 | 75.600 | 71.200 |
+| KK-03-01 | Kopi Susu Gula Aren Sachet | 35.000 | 32.200 | 29.800 | 28.000 |
+| KK-01-01x6 | Kopi Susu Gula Aren 6-Pack | 99.000 | 91.100 | 84.200 | 79.200 |
+| KK-01-02x6 | Kopi Susu Original 6-Pack | 93.000 | 85.600 | 79.000 | 74.400 |
 
 ## Preview: break-even ROAS (Phase 1a)
 
 Platform level (sales-weighted average across SKUs):
 
-| Platform | Normal day | Campaign day |
-|---|---|---|
-| Shopee | 3.34x | 5.43x |
-| TikTok Shop | 3.23x | 5.49x |
+| Platform | AON | Payday | Double date |
+|---|---|---|---|
+| Shopee | 3.49x | 4.30x | 5.47x |
+| TikTok Shop | 3.17x | 3.88x | 4.90x |
 
-Per SKU:
+Per SKU ("—" = loss-making at that promo depth, before any ad spend):
 
-| SKU | Product | Shopee normal | Shopee campaign | TikTok normal | TikTok campaign |
-|---|---|---|---|---|---|
-| KK-BDL-010 | Bundle Mix 6 Bottles | 4.44x | 10.79x | 3.99x | 9.25x |
-| KK-BNS-009 | Arabika Gayo Beans | 3.87x | 7.46x | 3.37x | 6.03x |
-| KK-RTD-001 | Kopi Susu Gula Aren | 3.11x | 4.70x | 2.97x | 4.66x |
-| KK-RTD-002 | Kopi Susu Original | 3.13x | 4.77x | 3.03x | 4.82x |
-| KK-RTD-003 | Black Coffee (Americano) | 3.01x | 4.43x | 3.22x | 5.49x |
-| KK-RTD-004 | Cold Brew Original | 3.34x | 5.43x | 3.20x | 5.41x |
-| KK-RTD-005 | Kopi Susu Pandan | 3.48x | 5.90x | 3.56x | 6.85x |
-| KK-RTD-006 | Caramel Latte | 3.45x | 5.79x | 3.48x | 6.48x |
-| KK-RTD-007 | Oat Milk Latte | 4.16x | 8.99x | 4.03x | 9.48x |
-| KK-SCH-008 | Kopi Susu Gula Aren Sachet | 3.06x | 4.59x | 2.87x | 4.36x |
+| SKU | SKU name | Shopee AON | Shopee payday | Shopee double date | TikTok AON | TikTok payday | TikTok double date |
+|---|---|---|---|---|---|---|---|
+| KK-01-01 | Kopi Susu Gula Aren | 3.31x | 3.98x | 4.94x | 3.09x | 3.73x | 4.66x |
+| KK-01-02 | Kopi Susu Original | 3.24x | 3.92x | 4.80x | 3.06x | 3.72x | 4.60x |
+| KK-01-03 | Black Coffee (Americano) | 3.05x | 3.60x | 4.31x | 3.21x | 3.97x | 5.05x |
+| KK-01-04 | Cold Brew Original | 3.23x | 3.87x | 4.77x | 3.08x | 3.73x | 4.67x |
+| KK-01-05 | Kopi Susu Pandan | 3.37x | 4.10x | 5.10x | 3.33x | 4.17x | 5.37x |
+| KK-01-06 | Caramel Latte | 3.35x | 4.05x | 5.07x | 3.29x | 4.07x | 5.28x |
+| KK-01-07 | Oat Milk Latte | 3.29x | 3.97x | 4.91x | 3.06x | 3.69x | 4.58x |
+| KK-02-01 | Arabika Gayo Beans | 7.51x | 16.28x | — | 5.80x | 10.22x | 32.57x |
+| KK-03-01 | Kopi Susu Gula Aren Sachet | 3.14x | 3.72x | 4.51x | 2.94x | 3.50x | 4.28x |
+| KK-01-01x6 | Kopi Susu Gula Aren 6-Pack | 3.77x | 4.78x | 6.36x | 3.38x | 4.23x | 5.53x |
+| KK-01-02x6 | Kopi Susu Original 6-Pack | 3.72x | 4.72x | 6.21x | 3.36x | 4.23x | 5.50x |
 
-Full detail: [`results/unit_economics_preview.csv`](../results/unit_economics_preview.csv). Regenerate with `python -m src.unit_economics`.
+Full detail: [`results/unit_economics_preview.csv`](../results/unit_economics_preview.csv) and [`results/promo_plan.csv`](../results/promo_plan.csv). Regenerate with `python -m src.unit_economics`.
 
 ## Sources
 
