@@ -37,6 +37,13 @@ Kopi Kipi is a fictional brand, but its marketplace fees follow the **real fee s
 | GMV Max commission discount | Optional (discount) | Unknown | No | Store-wide commission discount if GMV Max spend is at least 3% of GMV over the last 30 days. Kopi Kipi likely qualifies; ignoring it makes TikTok BEP slightly conservative. |
 | Affiliate commission | Optional | 12% (set by seller) | Yes, affiliate sales only | Paid to creators on sales from their videos or live streams. |
 
+## Other seller costs
+
+| Cost | Amount | Used | What it is |
+|---|---|---|---|
+| Packing material | Rp1,500 per order (Rp2,500 for 6-packs) | Yes | Box, bubble wrap and tape so bottles survive regular courier shipping. Paid by the seller on every order, on both platforms. |
+| Advertising | Varies | Not in margin | Ad spend is not deducted from contribution margin; break-even ROAS shows how much ad spend each margin can carry. |
+
 ## Summary of fees used
 
 | | Shopee | TikTok Shop |
@@ -44,7 +51,8 @@ Kopi Kipi is a fictional brand, but its marketplace fees follow the **real fee s
 | Percentage fees, mandatory | 10% | 16% |
 | Percentage fees, optional programmes joined | 12.5% | – |
 | **Total percentage fees** | **22.5%** | **16%** |
-| Fixed fees per order | Rp1,250 | ≈Rp3,300 |
+| Fixed platform fees per order | Rp1,250 | ≈Rp3,300 |
+| Packing material per order (seller cost) | Rp1,500 (Rp2,500 for 6-packs) | Rp1,500 (Rp2,500 for 6-packs) |
 | Affiliate commission (affiliate sales only) | 10% | 12% |
 
 Shopee charges more as a percentage; TikTok charges more per order. Cheap single bottles are therefore relatively more expensive to sell on TikTok, while high-priced items such as the 6-packs are cheaper to sell there.
@@ -56,7 +64,7 @@ For each SKU, platform and promo scenario (per unit, in Rp):
 ```
 promo_price   = list_price × (1 − store discount), rounded to Rp100   # price in the promo plan
 net_price     = promo_price × (1 − seller voucher)                    # what the buyer pays = GMV base
-fees          = net_price × percentage fees + fixed per-order fees / units_per_order
+fees          = net_price × percentage fees + (fixed per-order fees + packing) / units_per_order
 contribution  = net_price − HPP − fees
 CM%           = contribution / net_price
 BEP ROAS      = 1 / CM%
@@ -75,24 +83,45 @@ Promo periods (seller-funded): store discount shown as a crossed-out price, plus
 ## Product and cost assumptions
 
 - RTD bottles are **shelf-stable** (UHT + aseptic filling) and made by a **contract manufacturer**, so they ship nationwide by regular courier with no cold chain. HPP is the contract price per unit including packaging and inbound freight. These are estimates, not supplier quotes.
-- List prices were set **top-down**: high enough that, after discount, voucher, platform fees and HPP, the contribution margin stays at about **30% on AON days** and at least **15% on double-date days**. Minimum prices per SKU are in [`results/minimum_price.csv`](../results/minimum_price.csv).
-- Two deliberate exceptions: **Arabika Gayo beans** (market price caps it near Rp89,000, so its margin is thin and it loses money at double-date depth) and the **6-packs** (priced about 6% below six single bottles, so margin sits slightly below target).
+- **No SKU is sold at a loss**, in any promo period, even when the sale comes through an affiliate and after packing cost. List prices were set top-down so contribution margin is at least **22% on AON days** and at least **14% on double-date days** (14% covers the highest affiliate commission, 12%). Minimum prices per SKU are in [`results/minimum_price.csv`](../results/minimum_price.csv).
+- **Arabika Gayo beans** are positioned as specialty coffee (Rp99,000 per 200 g, within the market range for Gayo beans) and get shallower discounts: 5% AON, 8% payday, 10% double date.
+- The **6-packs** are priced slightly below six single bottles at list price.
 
 ## Promo plan
+
+Store discount per period (crossed-out price = harga asli). Percentages in brackets are SKU-specific discounts.
 
 | SKU | SKU name | Harga asli | AON (−8%) | Payday (−15%) | Double date (−20%) |
 |---|---|---|---|---|---|
 | KK-01-01 | Kopi Susu Gula Aren | 17.500 | 16.100 | 14.900 | 14.000 |
 | KK-01-02 | Kopi Susu Original | 16.500 | 15.200 | 14.000 | 13.200 |
-| KK-01-03 | Black Coffee (Americano) | 14.000 | 12.900 | 11.900 | 11.200 |
+| KK-01-03 | Black Coffee (Americano) | 15.000 | 13.800 | 12.800 | 12.000 |
 | KK-01-04 | Cold Brew Original | 23.000 | 21.200 | 19.600 | 18.400 |
-| KK-01-05 | Kopi Susu Pandan | 18.500 | 17.000 | 15.700 | 14.800 |
-| KK-01-06 | Caramel Latte | 19.000 | 17.500 | 16.200 | 15.200 |
+| KK-01-05 | Kopi Susu Pandan | 19.500 | 17.900 | 16.600 | 15.600 |
+| KK-01-06 | Caramel Latte | 20.000 | 18.400 | 17.000 | 16.000 |
 | KK-01-07 | Oat Milk Latte | 27.500 | 25.300 | 23.400 | 22.000 |
-| KK-02-01 | Arabika Gayo Beans | 89.000 | 81.900 | 75.600 | 71.200 |
+| KK-02-01 | Arabika Gayo Beans | 99.000 | 94.000 (−5%) | 91.100 | 89.100 (−10%) |
 | KK-03-01 | Kopi Susu Gula Aren Sachet | 35.000 | 32.200 | 29.800 | 28.000 |
-| KK-01-01x6 | Kopi Susu Gula Aren 6-Pack | 99.000 | 91.100 | 84.200 | 79.200 |
-| KK-01-02x6 | Kopi Susu Original 6-Pack | 93.000 | 85.600 | 79.000 | 74.400 |
+| KK-01-01x6 | Kopi Susu Gula Aren 6-Pack | 102.000 | 93.800 | 86.700 | 81.600 |
+| KK-01-02x6 | Kopi Susu Original 6-Pack | 96.000 | 88.300 | 81.600 | 76.800 |
+
+## Margin check: double date (all costs except advertising)
+
+Contribution margin after discount, voucher, platform fees, packing and HPP. "Via affiliate" also deducts affiliate commission.
+
+| SKU | SKU name | Shopee | Shopee via affiliate | TikTok | TikTok via affiliate |
+|---|---|---|---|---|---|
+| KK-01-01 | Kopi Susu Gula Aren | 16.4% | 6.4% | 17.6% | 5.6% |
+| KK-01-02 | Kopi Susu Original | 16.8% | 6.8% | 17.7% | 5.7% |
+| KK-01-03 | Black Coffee (Americano) | 20.1% | 10.1% | 17.3% | 5.3% |
+| KK-01-04 | Cold Brew Original | 16.5% | 6.5% | 17.0% | 5.0% |
+| KK-01-05 | Kopi Susu Pandan | 17.4% | 7.4% | 16.8% | 4.8% |
+| KK-01-06 | Caramel Latte | 17.5% | 7.5% | 17.1% | 5.1% |
+| KK-01-07 | Oat Milk Latte | 16.7% | 6.7% | 18.1% | 6.2% |
+| KK-02-01 | Arabika Gayo Beans | 15.9% | 5.9% | 19.9% | 7.9% |
+| KK-03-01 | Kopi Susu Gula Aren Sachet | 18.3% | 8.3% | 19.5% | 7.5% |
+| KK-01-01x6 | Kopi Susu Gula Aren 6-Pack | 14.2% | 4.2% | 16.7% | 4.7% |
+| KK-01-02x6 | Kopi Susu Original 6-Pack | 14.5% | 4.5% | 16.7% | 4.7% |
 
 ## Preview: break-even ROAS (Phase 1a)
 
@@ -100,24 +129,24 @@ Platform level (sales-weighted average across SKUs):
 
 | Platform | AON | Payday | Double date |
 |---|---|---|---|
-| Shopee | 3.49x | 4.30x | 5.47x |
-| TikTok Shop | 3.17x | 3.88x | 4.90x |
+| Shopee | 3.71x | 4.61x | 5.95x |
+| TikTok Shop | 3.42x | 4.29x | 5.62x |
 
-Per SKU ("—" = loss-making at that promo depth, before any ad spend):
+Per SKU:
 
 | SKU | SKU name | Shopee AON | Shopee payday | Shopee double date | TikTok AON | TikTok payday | TikTok double date |
 |---|---|---|---|---|---|---|---|
-| KK-01-01 | Kopi Susu Gula Aren | 3.31x | 3.98x | 4.94x | 3.09x | 3.73x | 4.66x |
-| KK-01-02 | Kopi Susu Original | 3.24x | 3.92x | 4.80x | 3.06x | 3.72x | 4.60x |
-| KK-01-03 | Black Coffee (Americano) | 3.05x | 3.60x | 4.31x | 3.21x | 3.97x | 5.05x |
-| KK-01-04 | Cold Brew Original | 3.23x | 3.87x | 4.77x | 3.08x | 3.73x | 4.67x |
-| KK-01-05 | Kopi Susu Pandan | 3.37x | 4.10x | 5.10x | 3.33x | 4.17x | 5.37x |
-| KK-01-06 | Caramel Latte | 3.35x | 4.05x | 5.07x | 3.29x | 4.07x | 5.28x |
-| KK-01-07 | Oat Milk Latte | 3.29x | 3.97x | 4.91x | 3.06x | 3.69x | 4.58x |
-| KK-02-01 | Arabika Gayo Beans | 7.51x | 16.28x | — | 5.80x | 10.22x | 32.57x |
-| KK-03-01 | Kopi Susu Gula Aren Sachet | 3.14x | 3.72x | 4.51x | 2.94x | 3.50x | 4.28x |
-| KK-01-01x6 | Kopi Susu Gula Aren 6-Pack | 3.77x | 4.78x | 6.36x | 3.38x | 4.23x | 5.53x |
-| KK-01-02x6 | Kopi Susu Original 6-Pack | 3.72x | 4.72x | 6.21x | 3.36x | 4.23x | 5.50x |
+| KK-01-01 | Kopi Susu Gula Aren | 3.69x | 4.64x | 6.11x | 3.42x | 4.30x | 5.68x |
+| KK-01-02 | Kopi Susu Original | 3.64x | 4.60x | 5.97x | 3.41x | 4.33x | 5.66x |
+| KK-01-03 | Black Coffee (Americano) | 3.32x | 3.99x | 4.98x | 3.45x | 4.32x | 5.77x |
+| KK-01-04 | Cold Brew Original | 3.66x | 4.59x | 6.05x | 3.47x | 4.39x | 5.88x |
+| KK-01-05 | Kopi Susu Pandan | 3.60x | 4.45x | 5.75x | 3.52x | 4.45x | 5.96x |
+| KK-01-06 | Caramel Latte | 3.57x | 4.44x | 5.70x | 3.47x | 4.41x | 5.85x |
+| KK-01-07 | Oat Milk Latte | 3.66x | 4.58x | 5.99x | 3.37x | 4.22x | 5.51x |
+| KK-02-01 | Arabika Gayo Beans | 4.52x | 5.30x | 6.28x | 3.79x | 4.35x | 5.02x |
+| KK-03-01 | Kopi Susu Gula Aren Sachet | 3.49x | 4.28x | 5.47x | 3.25x | 4.00x | 5.12x |
+| KK-01-01x6 | Kopi Susu Gula Aren 6-Pack | 3.95x | 5.12x | 7.02x | 3.51x | 4.48x | 5.99x |
+| KK-01-02x6 | Kopi Susu Original 6-Pack | 3.92x | 5.06x | 6.89x | 3.51x | 4.48x | 5.98x |
 
 Full detail: [`results/unit_economics_preview.csv`](../results/unit_economics_preview.csv) and [`results/promo_plan.csv`](../results/promo_plan.csv). Regenerate with `python -m src.unit_economics`.
 

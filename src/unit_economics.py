@@ -8,6 +8,7 @@ Definitions (per unit, in Rp):
                       -> what the buyer pays; the same base as platform GMV/ROAS
     platform_fees   = percentage fees on net_price (with per-item caps)
                       + fixed per-order fees / units_per_order
+                      (fixed fees include packing material, a seller cost)
     contribution    = net_price - hpp - platform_fees
     cm_pct          = contribution / net_price
     bep_roas        = 1 / cm_pct   (GMV per Rp 1 of ad spend needed to break even)
@@ -26,6 +27,11 @@ from src.utils import RESULTS, load_config
 
 def promo_price(list_price: float, discount_pct: float) -> float:
     return round(list_price * (1 - discount_pct), -2)
+
+
+def discount_for(sku: dict, scenario: str, promo: dict) -> float:
+    """Store discount for a SKU in a promo period (per-SKU override if set)."""
+    return sku.get("promo_discount", {}).get(scenario, promo["discount_pct"])
 
 
 def _pct_fee(net_price: float, fee: dict) -> float:
@@ -57,7 +63,7 @@ def promo_plan(config: dict) -> pd.DataFrame:
     for sku in config["skus"]:
         row = {"sku": sku["sku"], "sku_name": sku["name"], "harga_asli": sku["price"]}
         for key, promo in config["promo_scenarios"].items():
-            row[f"harga_{key}"] = int(promo_price(sku["price"], promo["discount_pct"]))
+            row[f"harga_{key}"] = int(promo_price(sku["price"], discount_for(sku, key, promo)))
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -72,7 +78,8 @@ def unit_economics(config: dict) -> pd.DataFrame:
             fixed_fee_rp = order_fees(fees, sku["heavy"]) / sku["units_per_order"]
             hpp = sku["hpp"]
             for scenario, promo in config["promo_scenarios"].items():
-                shown_price = promo_price(sku["price"], promo["discount_pct"])
+                discount = discount_for(sku, scenario, promo)
+                shown_price = promo_price(sku["price"], discount)
                 net_price = shown_price * (1 - promo["voucher_pct"])
                 pct_fee_rp = sum(_pct_fee(net_price, f) for f in pct_fees.values())
                 fees_rp = pct_fee_rp + fixed_fee_rp
@@ -84,6 +91,7 @@ def unit_economics(config: dict) -> pd.DataFrame:
                     "sku": sku["sku"],
                     "sku_name": sku["name"],
                     "harga_asli": sku["price"],
+                    "discount_pct": discount,
                     "promo_price": int(shown_price),
                     "net_price": round(net_price),
                     "hpp": hpp,
@@ -116,7 +124,7 @@ def minimum_price(config: dict) -> pd.DataFrame:
             fixed = order_fees(fees, sku["heavy"]) / sku["units_per_order"]
             for scenario, target in config["target_cm"].items():
                 promo = config["promo_scenarios"][scenario]
-                k = (1 - promo["discount_pct"]) * (1 - promo["voucher_pct"])
+                k = (1 - discount_for(sku, scenario, promo)) * (1 - promo["voucher_pct"])
                 row[f"min_{platform}_{scenario}"] = round((sku["hpp"] + fixed) / (k * (1 - pct - target)), -2)
         row["min_price"] = max(v for k_, v in row.items() if k_.startswith("min_"))
         rows.append(row)

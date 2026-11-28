@@ -29,6 +29,7 @@ fees:
     live_xtra:            {type: optional,  rate: 0.030, cap_item: 20000, used: false, note: live vouchers only}
     spaylater_xtra:       {type: optional,  rate: 0.025, used: false, note: 0% instalments, not relevant at this price}
     pre_order_fee:        {type: optional,  rate: 0.030, used: false, note: products are ready stock}
+    packing_material:     {type: seller_cost, per_order: 1500, per_order_heavy: 2500, used: true, note: "box, bubble wrap, tape; not a platform fee"}
   tiktok:
     platform_commission:  {type: mandatory, rate: 0.095, cap_item: null, used: true, verified: false}
     dynamic_commission:   {type: mandatory, rate: 0.065, cap_item: 60000, used: true}
@@ -40,6 +41,7 @@ fees:
     mall_payment_fee:     {type: mandatory_mall_only, rate: 0.018, cap_item: 50000, used: false}
     growth_xtra:          {type: optional, rate_range: [0.02, 0.04], used: false, note: net cost unclear}
     gmv_max_commission_discount: {type: optional_discount, used: false, note: discount size unknown}
+    packing_material:     {type: seller_cost, per_order: 1500, per_order_heavy: 2500, used: true, note: "box, bubble wrap, tape; not a platform fee"}
 
 # Affiliate commission: set by the seller, paid only on affiliate-driven sales
 affiliate_commission:
@@ -53,10 +55,12 @@ promo_scenarios:
   payday:      {label: Payday,      discount_pct: 0.15, voucher_pct: 0.050}
   double_date: {label: Double date, discount_pct: 0.20, voucher_pct: 0.075}
 
-# Target contribution margin used to derive minimum prices
+# Target contribution margin used to derive minimum prices.
+# Rule: no SKU is sold at a loss, even through an affiliate (max commission 12%),
+# so double-date margin must stay >= 14% before affiliate commission.
 target_cm:
-  aon: 0.30
-  double_date: 0.15
+  aon: 0.22
+  double_date: 0.14
 
 # ---------------------------------------------------------------------------
 # SKUs (fictional). SKU codes: KK-01-XX bottles, KK-02-XX beans,
@@ -66,21 +70,24 @@ target_cm:
 # inbound freight (estimates, Phase 1a).
 # price = list price (harga asli / crossed-out price).
 # share_* = steady-state share of platform GMV after launch.
+# promo_discount = optional per-SKU store discount that overrides promo_scenarios
+#   (specialty beans are discounted less).
 # units_per_order = average items of this SKU per order (fixed per-order fees
 # are spread over these items; orders are treated as single-SKU).
 # ---------------------------------------------------------------------------
 skus:
   - {sku: KK-01-01,   name: Kopi Susu Gula Aren,           category: RTD bottle, size: 250 ml,     price: 17500,  hpp: 7000,  role: Hero,           launch: "2024-12-01", share_shopee: 0.22, share_tiktok: 0.21, units_per_order: 3.0, heavy: false}
   - {sku: KK-01-02,   name: Kopi Susu Original,            category: RTD bottle, size: 250 ml,     price: 16500,  hpp: 6500,  role: Hero,           launch: "2024-12-01", share_shopee: 0.19, share_tiktok: 0.16, units_per_order: 3.0, heavy: false}
-  - {sku: KK-01-03,   name: Black Coffee (Americano),      category: RTD bottle, size: 250 ml,     price: 14000,  hpp: 5000,  role: Supporting,     launch: "2024-12-01", share_shopee: 0.10, share_tiktok: 0.05, units_per_order: 2.0, heavy: false}
+  - {sku: KK-01-03,   name: Black Coffee (Americano),      category: RTD bottle, size: 250 ml,     price: 15000,  hpp: 5000,  role: Supporting,     launch: "2024-12-01", share_shopee: 0.10, share_tiktok: 0.05, units_per_order: 2.0, heavy: false}
   - {sku: KK-01-04,   name: Cold Brew Original,            category: RTD bottle, size: 250 ml,     price: 23000,  hpp: 9000,  role: Premium,        launch: "2024-12-01", share_shopee: 0.09, share_tiktok: 0.04, units_per_order: 2.0, heavy: false}
-  - {sku: KK-01-05,   name: Kopi Susu Pandan,              category: RTD bottle, size: 250 ml,     price: 18500,  hpp: 7300,  role: Flavor variant, launch: "2025-06-01", share_shopee: 0.03, share_tiktok: 0.10, units_per_order: 2.0, heavy: false}
-  - {sku: KK-01-06,   name: Caramel Latte,                 category: RTD bottle, size: 250 ml,     price: 19000,  hpp: 7500,  role: Flavor variant, launch: "2025-01-01", share_shopee: 0.04, share_tiktok: 0.09, units_per_order: 2.0, heavy: false}
+  - {sku: KK-01-05,   name: Kopi Susu Pandan,              category: RTD bottle, size: 250 ml,     price: 19500,  hpp: 7300,  role: Flavor variant, launch: "2025-06-01", share_shopee: 0.03, share_tiktok: 0.10, units_per_order: 2.0, heavy: false}
+  - {sku: KK-01-06,   name: Caramel Latte,                 category: RTD bottle, size: 250 ml,     price: 20000,  hpp: 7500,  role: Flavor variant, launch: "2025-01-01", share_shopee: 0.04, share_tiktok: 0.09, units_per_order: 2.0, heavy: false}
   - {sku: KK-01-07,   name: Oat Milk Latte,                category: RTD bottle, size: 250 ml,     price: 27500,  hpp: 11000, role: New product,    launch: "2026-03-01", share_shopee: 0.02, share_tiktok: 0.07, units_per_order: 2.0, heavy: false}
-  - {sku: KK-02-01,   name: Arabika Gayo Beans,            category: Beans,      size: 200 g,      price: 89000,  hpp: 50000, role: Niche,          launch: "2024-12-01", share_shopee: 0.10, share_tiktok: 0.03, units_per_order: 1.0, heavy: false}
+  - {sku: KK-02-01,   name: Arabika Gayo Beans,            category: Beans,      size: 200 g,      price: 99000,  hpp: 48000, role: Specialty,          launch: "2024-12-01", share_shopee: 0.10, share_tiktok: 0.03, units_per_order: 1.0, heavy: false,
+     promo_discount: {aon: 0.05, payday: 0.08, double_date: 0.10}}
   - {sku: KK-03-01,   name: Kopi Susu Gula Aren Sachet,    category: Instant,    size: 10 x 25 g,  price: 35000,  hpp: 13500, role: Supporting,     launch: "2024-12-01", share_shopee: 0.09, share_tiktok: 0.16, units_per_order: 1.5, heavy: false}
-  - {sku: KK-01-01x6, name: Kopi Susu Gula Aren 6-Pack,    category: Bundle,     size: 6 x 250 ml, price: 99000,  hpp: 44000, role: Campaign bundle, launch: "2024-12-01", share_shopee: 0.07, share_tiktok: 0.05, units_per_order: 1.0, heavy: true}
-  - {sku: KK-01-02x6, name: Kopi Susu Original 6-Pack,     category: Bundle,     size: 6 x 250 ml, price: 93000,  hpp: 41000, role: Campaign bundle, launch: "2024-12-01", share_shopee: 0.05, share_tiktok: 0.04, units_per_order: 1.0, heavy: true}
+  - {sku: KK-01-01x6, name: Kopi Susu Gula Aren 6-Pack,    category: Bundle,     size: 6 x 250 ml, price: 102000, hpp: 44000, role: Campaign bundle, launch: "2024-12-01", share_shopee: 0.07, share_tiktok: 0.05, units_per_order: 1.0, heavy: true}
+  - {sku: KK-01-02x6, name: Kopi Susu Original 6-Pack,     category: Bundle,     size: 6 x 250 ml, price: 96000,  hpp: 41000, role: Campaign bundle, launch: "2024-12-01", share_shopee: 0.05, share_tiktok: 0.04, units_per_order: 1.0, heavy: true}
 
 # Phase 1b: media channels, adstock/saturation parameters, target true ROI
 channels: {}
