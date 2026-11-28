@@ -100,7 +100,7 @@ Store discount per period (crossed-out price = harga asli). Percentages in brack
 | KK-01-05 | Kopi Susu Pandan | 19.500 | 17.900 | 16.600 | 15.600 |
 | KK-01-06 | Caramel Latte | 20.000 | 18.400 | 17.000 | 16.000 |
 | KK-01-07 | Oat Milk Latte | 27.500 | 25.300 | 23.400 | 22.000 |
-| KK-02-01 | Arabika Gayo Beans | 99.000 | 94.000 (−5%) | 91.100 (−8%) | 89.100 (−10%) |
+| KK-02-01 | Arabika Gayo Beans | 99.000 | 94.100 (−5%) | 91.100 (−8%) | 89.100 (−10%) |
 | KK-03-01 | Kopi Susu Gula Aren Sachet | 35.000 | 32.200 | 29.800 | 28.000 |
 | KK-01-01x6 | Kopi Susu Gula Aren 6-Pack | 102.000 | 93.800 | 86.700 | 81.600 |
 | KK-01-02x6 | Kopi Susu Original 6-Pack | 96.000 | 88.300 | 81.600 | 76.800 |
@@ -143,10 +143,12 @@ Per SKU:
 | KK-01-05 | Kopi Susu Pandan | 3.60x | 4.45x | 5.75x | 3.52x | 4.45x | 5.96x |
 | KK-01-06 | Caramel Latte | 3.57x | 4.44x | 5.70x | 3.47x | 4.41x | 5.85x |
 | KK-01-07 | Oat Milk Latte | 3.66x | 4.58x | 5.99x | 3.37x | 4.22x | 5.51x |
-| KK-02-01 | Arabika Gayo Beans | 4.52x | 5.30x | 6.28x | 3.79x | 4.35x | 5.02x |
+| KK-02-01 | Arabika Gayo Beans | 4.51x | 5.30x | 6.28x | 3.78x | 4.35x | 5.02x |
 | KK-03-01 | Kopi Susu Gula Aren Sachet | 3.49x | 4.28x | 5.47x | 3.25x | 4.00x | 5.12x |
 | KK-01-01x6 | Kopi Susu Gula Aren 6-Pack | 3.95x | 5.12x | 7.02x | 3.51x | 4.48x | 5.99x |
 | KK-01-02x6 | Kopi Susu Original 6-Pack | 3.92x | 5.06x | 6.89x | 3.51x | 4.48x | 5.98x |
+
+All fees, the promo plan and live margin formulas are also in the Excel workbook [`docs/kopikipi_assumptions.xlsx`](kopikipi_assumptions.xlsx) (change any blue input and every margin updates) and as CSV tables in [`docs/tables/`](tables/).
 
 Full detail: [`results/unit_economics_preview.csv`](../results/unit_economics_preview.csv) and [`results/promo_plan.csv`](../results/promo_plan.csv). Regenerate with `python -m src.unit_economics`.
 

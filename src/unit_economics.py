@@ -20,13 +20,16 @@ Run from the repository root:
     python -m src.unit_economics
 """
 
+import math
+
 import pandas as pd
 
 from src.utils import RESULTS, load_config
 
 
 def promo_price(list_price: float, discount_pct: float) -> float:
-    return round(list_price * (1 - discount_pct), -2)
+    """Round half up to Rp100, like Excel's ROUND (Python's round() rounds half to even)."""
+    return math.floor(list_price * (1 - discount_pct) / 100 + 0.5 + 1e-9) * 100
 
 
 def discount_for(sku: dict, scenario: str, promo: dict) -> float:

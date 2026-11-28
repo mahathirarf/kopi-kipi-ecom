@@ -1,0 +1,21 @@
+platform,fee,type,rate,cap_per_item_rp,per_order_rp,per_order_6pack_rp,used,description,source
+Shopee,Admin fee,Mandatory,0.1,,,,Yes,Shopee's main commission on every sale; F&B / FMCG is Category A.,S1
+Shopee,Order processing fee,Mandatory,,,1250,1250,Yes,"Flat fee per completed order, regardless of order value or items.",S1
+Shopee,Free Shipping XTRA (Gratis Ongkir XTRA),Optional,0.08,40000,,,Yes,Shopee subsidises buyer shipping; charged on every completed order.,S2
+Shopee,Promo XTRA,Optional,0.045,,,,Yes,Shopee co-funds cashback / vouchers; charged on every completed order. Rate unverified.,S3
+Shopee,Promo XTRA+,Optional,0.065,80000,,,No,Seasonal higher-subsidy version (e.g. Eid). Not joined.,S3
+Shopee,Shopee Live XTRA,Optional,0.03,20000,,,No,Subsidised vouchers during live streams. Organic live not modelled.,S5
+Shopee,SPayLater XTRA 0%,Optional,0.025,,,,No,Seller covers 0% instalment interest (2.5-4%). Not relevant at this price.,S4
+Shopee,Pre-order fee,Optional,0.03,,,,No,Only for pre-order products; Kopi Kipi is ready stock.,S4
+Shopee,Packing material,Seller cost,,,1500,2500,Yes,"Seller cost: box, bubble wrap, tape. Not a platform fee.",Assumption
+TikTok Shop,Platform commission,Mandatory,0.095,,,,Yes,"TikTok's main commission; non-mall 2.5-10%, most 9-10%. Coffee rate unverified.",S7
+TikTok Shop,Dynamic commission,Mandatory,0.065,60000,,,Yes,"Charged on every shipped order; funds free shipping and cashback. Cap Rp60,000/item.",S6
+TikTok Shop,Order processing fee,Mandatory,,,1250,1250,Yes,Flat fee per shipped order; not refunded on returns.,S8
+TikTok Shop,Logistics service fee,Mandatory,,,2000,3000,Yes,"Since 1 May 2026; share of buyer shipping, capped ~Rp5,055/order. Java-Java average assumed.",S9
+TikTok Shop,Failed delivery / return fee,Mandatory,,,50,50,Yes,"Penalty up to Rp5,000 per failed delivery or buyer-caused return; 1% of orders assumed.",S10
+TikTok Shop,TikTok Mall payment fee,Mandatory (mall only),0.018,50000,,,No,"Mall stores only (1.8%, max Rp50,000). Kopi Kipi is non-mall.",S5
+TikTok Shop,Growth Xtra,Optional,2%-4%,,,,No,Optional promotion programme (2-4%) with admin discount; net cost unclear.,S5
+TikTok Shop,GMV Max commission discount,Optional (discount),,,,,No,Store-wide discount if GMV Max spend >= 3% of GMV; size unknown.,S7
+TikTok Shop,Packing material,Seller cost,,,1500,2500,Yes,"Seller cost: box, bubble wrap, tape. Not a platform fee.",Assumption
+Shopee,Affiliate commission,Optional,0.1,,,,Affiliate sales only,Paid to creators only on sales through their links or content.,Assumption
+TikTok Shop,Affiliate commission,Optional,0.12,,,,Affiliate sales only,Paid to creators only on sales through their links or content.,Assumption

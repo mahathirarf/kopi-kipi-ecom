@@ -19,7 +19,7 @@ Kopi Kipi is not a real brand, and **all data in this repository is synthetic**.
 - Period: 2 years of daily data (29 Nov 2024 – 28 Nov 2026)
 - Products: 11 SKUs across shelf-stable ready-to-drink bottles, an instant sachet, roasted beans, and 6-packs
 - Platforms: Shopee and TikTok Shop, modelled separately
-- Platform fees follow the real Shopee and TikTok Shop fee structures as of November 2026, applied to the whole period as a simplification. Every fee, whether it is mandatory or optional, and its source is listed in [docs/fee_assumptions.md](docs/fee_assumptions.md)
+- Platform fees follow the real Shopee and TikTok Shop fee structures as of November 2026, applied to the whole period as a simplification. Every fee (mandatory or optional, with its source) and the promo plan are listed in [docs/fee_assumptions.md](docs/fee_assumptions.md), as CSV tables in [docs/tables/](docs/tables/), and as a live Excel model in [docs/kopikipi_assumptions.xlsx](docs/kopikipi_assumptions.xlsx)
 
 The generated data is committed under `data/`, so the notebooks can be opened without running the generator. To regenerate it, see [How to run](#how-to-run).
 
@@ -28,10 +28,14 @@ The generated data is committed under `data/`, so the notebooks can be opened wi
 ```
 kopi-kipi-ecom/
 ├── config/kopikipi_config.yaml   # SKUs, fees, true effects, random seed
-├── docs/fee_assumptions.md       # platform fees, assumptions and sources
+├── docs/
+│   ├── fee_assumptions.md        # platform fees, promo plan, assumptions and sources
+│   ├── kopikipi_assumptions.xlsx # same assumptions as a live Excel model
+│   └── tables/                   # the same tables as CSV (viewable on GitHub)
 ├── src/
 │   ├── generate_data.py          # config -> synthetic data
-│   ├── unit_economics.py         # margins and break-even ROAS per SKU
+│   ├── unit_economics.py         # promo plan, margins and break-even ROAS per SKU
+│   ├── build_assumptions_workbook.py  # builds the Excel model and CSV tables
 │   └── utils.py                  # shared helpers (paths, formatting)
 ├── data/
 │   ├── raw/                      # daily data per SKU per platform
