@@ -100,7 +100,7 @@ Store discount per period (crossed-out price = harga asli). Percentages in brack
 | KK-01-05 | Kopi Susu Pandan | 19.500 | 17.900 | 16.600 | 15.600 |
 | KK-01-06 | Caramel Latte | 20.000 | 18.400 | 17.000 | 16.000 |
 | KK-01-07 | Oat Milk Latte | 27.500 | 25.300 | 23.400 | 22.000 |
-| KK-02-01 | Arabika Gayo Beans | 99.000 | 94.000 (−5%) | 91.100 | 89.100 (−10%) |
+| KK-02-01 | Arabika Gayo Beans | 99.000 | 94.000 (−5%) | 91.100 (−8%) | 89.100 (−10%) |
 | KK-03-01 | Kopi Susu Gula Aren Sachet | 35.000 | 32.200 | 29.800 | 28.000 |
 | KK-01-01x6 | Kopi Susu Gula Aren 6-Pack | 102.000 | 93.800 | 86.700 | 81.600 |
 | KK-01-02x6 | Kopi Susu Original 6-Pack | 96.000 | 88.300 | 81.600 | 76.800 |
