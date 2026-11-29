@@ -11,6 +11,7 @@ venv/
 
 # Model artefacts too large for git (posterior traces etc.)
 results/*.nc
+models/
 
 # OS / editors
 .DS_Store
