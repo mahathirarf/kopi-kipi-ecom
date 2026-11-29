@@ -56,3 +56,12 @@ def rupiah_k(x: float) -> str:
 def save(fig, path) -> None:
     fig.savefig(path)
     plt.close(fig)
+
+# Business drivers in the MMM decomposition (validated as a 4-slot adjacent set; baseline is neutral)
+DRIVER_COLORS = {
+    "Baseline": NEUTRAL,
+    "Campaign days": "#f2a600",
+    "Promo (discount, voucher, flash sale)": "#ee7fac",
+    "Ads": "#6a4ce2",
+    "Affiliate": "#00b894",
+}
