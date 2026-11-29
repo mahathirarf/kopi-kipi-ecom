@@ -13,6 +13,7 @@ python -m src.validate_data    # 47 automatic checks -> results/data_checks.csv
 |---|---|---|---|
 | `data/raw/kopikipi_shopee_daily_sku.csv`, `..._tiktok_...` | day × SKU | Part 1 | Sales, prices and every cost per SKU, plus GMV Max spend and dashboard GMV per SKU |
 | `data/processed/kopikipi_shopee_daily.csv`, `..._tiktok_...` | day | Part 2 | Store-level model input: GMV, media spend, controls, cost totals, dashboard GMV per channel |
+| `data/processed/kopikipi_shopee_daily_experiment.csv` | day | Part 2 | Same as the Shopee store file, but as if a 12-week spend experiment had run (1 Aug – 23 Oct 2026): Shopee ad spend set to 0x/1x/2x per week outside campaign days, GMV recomputed with the true ad response. Extra column `experiment_day` (1 = spend was changed). Made by `python -m src.mmm_experiments` |
 | `data/processed/kopikipi_calendar.csv` | day | Parts 2–3 | Campaign calendar and the promo actually run each day |
 | `data/processed/kopikipi_calendar_forecast.csv` | day | Part 3 | Calendar and promo plan for the forecast horizon (29 Nov – 31 Dec 2026, incl. 12.12) |
 | `data/processed/kopikipi_truth.csv` | day × platform | Checking | **Answer key**: the true GMV components that the models try to recover |

@@ -38,10 +38,11 @@ def logistic(x):
 class Fitted:
     """Posterior draws and data for one platform."""
 
-    def __init__(self, platform: str):
+    def __init__(self, platform: str, tag: str = "", df: pd.DataFrame | None = None):
+        """tag selects a variant trace, e.g. tag='experiment' -> models/mmm_shopee_experiment.nc."""
         self.platform = platform
-        self.idata = az.from_netcdf(MODELS / f"mmm_{platform}.nc")
-        self.df = load_platform(platform)
+        self.idata = az.from_netcdf(MODELS / f"mmm_{platform}{'_' + tag if tag else ''}.nc")
+        self.df = load_platform(platform) if df is None else df
         cd = self.idata.constant_data
         self.y_scale = float(cd["target_scale"])
         self.x_scale = pd.Series(cd["channel_scale"].values, index=CHANNELS[platform])
@@ -157,7 +158,8 @@ def verdict(p_profitable: float, p_marginal: float, sure: float = 0.8) -> str:
 
 # --------------------------------------------------------------------------- budget reallocation
 def reallocate(fits: dict[str, Fitted], bounds: tuple[float, float] = (0.5, 2.0),
-               n_samples: int = 1000, seed: int = 42) -> tuple[pd.DataFrame, pd.DataFrame]:
+               n_samples: int = 1000, seed: int = 42,
+               current: dict[str, float] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Move the same total daily ad budget across the five ad channels to maximise contribution.
 
     Objective: posterior-mean contribution = sum over channels of BEP-margin x incremental GMV.
@@ -166,7 +168,7 @@ def reallocate(fits: dict[str, Fitted], bounds: tuple[float, float] = (0.5, 2.0)
     """
     rng = np.random.default_rng(seed)
     chans = [(p, c) for p in PLATFORMS for c in AD_CHANNELS[p]]
-    cur = np.array([fits[p].current_level(c) for p, c in chans])
+    cur = np.array([current[c] if current else fits[p].current_level(c) for p, c in chans])
     margin = np.array([1 / channel_bep(fits[p])[c] for p, c in chans])
     idx = {p: rng.choice(len(fits[p].beta), n_samples, replace=False) for p in PLATFORMS}
 
@@ -193,3 +195,19 @@ def reallocate(fits: dict[str, Fitted], bounds: tuple[float, float] = (0.5, 2.0)
         "delta_contribution_per_day": ((g1 - g0) * margin).sum(1),
     })
     return alloc, per_sample
+
+
+# --------------------------------------------------------------------------- answer key
+def true_response(channel: str, x) -> np.ndarray:
+    """Incremental GMV per day at steady daily level x under the TRUE parameters (answer key)."""
+    from src.mmm import DATA
+    t = pd.read_csv(DATA / "kopikipi_truth_params.csv").set_index("channel").loc[channel]
+    return t["beta"] * logistic(t["lam"] * np.asarray(x, float) / t["x_max"])
+
+
+def true_outcome(alloc: pd.DataFrame, fits: dict[str, Fitted]) -> dict:
+    """What a reallocation would really do to GMV and contribution per day, per the answer key."""
+    margin = np.array([1 / channel_bep(fits[p])[c] for p, c in zip(alloc["platform"], alloc["channel"])])
+    d = np.array([true_response(c, n) - true_response(c, o) for c, o, n in
+                  zip(alloc["channel"], alloc["current_daily_spend"], alloc["new_daily_spend"])])
+    return {"delta_gmv_per_day": float(d.sum()), "delta_contribution_per_day": float((d * margin).sum())}

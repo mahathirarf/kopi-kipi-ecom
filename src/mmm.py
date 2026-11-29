@@ -58,12 +58,12 @@ def load_platform(platform: str) -> pd.DataFrame:
     return df
 
 
-def build_mmm(platform: str, controls: list[str] | None = None) -> MMM:
+def build_mmm(platform: str, controls: list[str] | None = None, channels: list[str] | None = None) -> MMM:
     """PyMC-Marketing defaults for priors; only the structure is chosen here."""
     return MMM(
         date_column="date",
         target_column="gmv",
-        channel_columns=CHANNELS[platform],
+        channel_columns=channels if channels is not None else CHANNELS[platform],
         control_columns=controls if controls is not None else CONTROLS[platform],
         adstock=GeometricAdstock(l_max=L_MAX),
         saturation=LogisticSaturation(),
@@ -72,10 +72,11 @@ def build_mmm(platform: str, controls: list[str] | None = None) -> MMM:
 
 
 def fit(platform: str, draws: int = 1000, tune: int = 1000, chains: int = 4,
-        controls: list[str] | None = None, df: pd.DataFrame | None = None) -> tuple[MMM, pd.DataFrame]:
+        controls: list[str] | None = None, df: pd.DataFrame | None = None,
+        channels: list[str] | None = None) -> tuple[MMM, pd.DataFrame]:
     df = load_platform(platform) if df is None else df
-    mmm = build_mmm(platform, controls)
-    cols = ["date", *CHANNELS[platform], *mmm.control_columns]
+    mmm = build_mmm(platform, controls, channels)
+    cols = ["date", *mmm.channel_columns, *mmm.control_columns]
     mmm.fit(df[cols], df["gmv"], draws=draws, tune=tune, chains=chains, cores=min(chains, 2),
             target_accept=0.9, random_seed=SEED, progressbar=False)
     mmm.sample_posterior_predictive(df[cols], extend_idata=True, combined=True,
