@@ -1,13 +1,13 @@
 # Kopi Kipi E-commerce Marketing Analytics
 
-> **Status:** work in progress. Part 1 is complete; Parts 2 and 3 are in development.
+> **Status:** work in progress. Parts 1 and 2 are complete; Part 3 is in development.
 
 A three-part marketing analytics case study for **Kopi Kipi**, a fictional coffee brand that sells on **Shopee** and **TikTok Shop by Tokopedia**. The series answers three questions every marketplace seller faces:
 
 | Part | Topic | Question | Notebook |
 |---|---|---|---|
 | 1 | Break-even ROAS | Are our ads actually profitable? | [01_break_even_roas.ipynb](notebooks/01_break_even_roas.ipynb) |
-| 2 | Marketing Mix Model (MMM) | Is dashboard ROAS real, and which channels actually drive sales? | `notebooks/02_marketing_mix_model.ipynb` |
+| 2 | Marketing Mix Model (MMM) | Is dashboard ROAS real, and which channels actually drive sales? | [02_marketing_mix_model.ipynb](notebooks/02_marketing_mix_model.ipynb) |
 | 3 | Forecasting & scenarios | If we change the budget, what happens to sales *and* profit? | `notebooks/03_forecasting_scenarios.ipynb` |
 
 The three parts connect: the break-even ROAS from Part 1 is compared with the incremental ROAS estimated in Part 2, and both feed the profit forecast for each budget scenario in Part 3.
@@ -30,6 +30,32 @@ An ad breaks even when the GMV it brings covers its own cost out of what is left
 **Tools for the seller:** GMV Max target ROAS per SKU and promo period (break-even × 1.2), a launch rule for new products (at least 0.8× break-even, 8 weeks, 10% of budget), and a minimum-price calculator so no product is sold at a loss.
 
 A dashboard ROAS above break-even is necessary but not sufficient: platforms also credit ads with sales that would have happened anyway. Part 2 measures how much of that GMV the ads actually caused.
+
+## Part 2: Is dashboard ROAS real?
+
+**Notebook:** [notebooks/02_marketing_mix_model.ipynb](notebooks/02_marketing_mix_model.ipynb)
+
+A dashboard credits an ad with every order from a buyer who clicked or saw it, including orders that would have happened anyway. A **marketing mix model** looks at the whole store's daily GMV instead and asks which movements line up with spend after accounting for campaigns, promos, weekends and the trend. What is left over is the **incremental** effect of each channel.
+
+One Bayesian model per platform (PyMC-Marketing), on 730 days of store GMV. Ads enter as spend, affiliate as the number of videos live, promos as the discount and voucher offered, and campaign days as flags. Because the data is synthetic, every estimate is checked against the true value.
+
+![Dashboard ROAS vs incremental ROAS vs break-even, per channel](figures/p2_dashboard_vs_incremental.png)
+
+**Findings**
+
+- **The dashboard overstates every channel, by 1.4x to 2.9x.** TikTok Product GMV Max reports 7.0x; its real, incremental ROAS is about **3.2x**, just under its 3.7x break-even. TikTok LIVE GMV Max reports 4.0x and really earns about **1.4x**.
+- **About half of sales would happen anyway.** Baseline (brand, repeat buyers, organic) is 53% of Shopee GMV and 46% of TikTok GMV. Promo depth adds 17-21%, ads 13-15%, campaign days 7-11%, affiliate 3% on Shopee and 13% on TikTok.
+- **No channel qualifies to scale up.** TikTok LIVE GMV Max and affiliate on today's commission terms lose money (cut or fix). The Shopee ad channels and TikTok Product GMV Max need a test before any budget moves.
+- **On Shopee, the honest first answer was "we can't tell".** Shopee ad spend rises and falls with campaigns, so the model could not separate the two: Shopee GMV Max came out at 4.4x with an interval from 1.5x to 7.1x (true value: 2.5x).
+- **Reallocating on those numbers would have lost money.** Moving the same budget by the model's best guess put 36% more into Shopee GMV Max. The model expected a gain of Rp62k contribution a day; checked against the true response curves, the plan **loses about Rp137k a day** (about Rp50 million a year).
+- **A 12-week spend experiment fixes it.** Setting each Shopee ad channel to 0x, 1x or 2x spend each week, outside campaign days, narrows Shopee GMV Max to 1.3-4.1x. The same optimiser then cuts it by 43% and moves the money to TikTok Product GMV Max and Shopee auto ads: a **gain of about Rp131k a day** (about Rp48 million a year). The test costs about Rp8.4 million and pays back in about two months.
+- **Two common shortcuts make ads look 3-4x better than they are.** Without campaign flags, TikTok Product GMV Max comes out at 12.8x; a simple regression of sales on spend says 11.1x. The true value is 3.5x.
+
+![Reallocating before and after the experiment, checked against the true response](figures/p2_reallocation_check.png)
+
+**Tools for the seller:** incremental ROAS per channel with a probability of being above break-even, marginal ROAS (what the next rupiah earns), a decision rule per channel (scale up / keep / cut or fix / test first), and a reallocated budget that Part 3 uses as one of its scenarios.
+
+The model is sharp where spend moved on its own and vague where it moved with campaigns. An MMM gives ranges, not single numbers. When the range is too wide to decide, run a test before moving the budget.
 
 ## About the data
 
@@ -56,6 +82,9 @@ kopi-kipi-ecom/
 │   ├── generate_data.py          # config -> synthetic data
 │   ├── validate_data.py          # automatic checks on the generated data
 │   ├── unit_economics.py         # promo plan, margins and break-even ROAS per SKU
+│   ├── mmm.py                    # Part 2: fit one MMM per platform, diagnostics, recovery check
+│   ├── mmm_analysis.py           # Part 2: response curves, decision rule, budget reallocation
+│   ├── mmm_experiments.py        # Part 2: simulated Shopee spend experiment, common-mistake model
 │   ├── plot_style.py             # shared chart style
 │   ├── build_assumptions_workbook.py  # builds the Excel model and CSV tables
 │   └── utils.py                  # shared helpers (paths, formatting)
@@ -63,6 +92,7 @@ kopi-kipi-ecom/
 │   ├── raw/                      # daily data per SKU per platform
 │   └── processed/                # store-level data, calendars, answer key
 ├── notebooks/                    # one notebook per part, run in order
+├── models/                       # fitted MMM traces (created by src.mmm, not committed)
 ├── results/                      # outputs passed between notebooks
 └── figures/                      # final charts
 ```
@@ -84,6 +114,10 @@ pip install -r requirements.txt
 python -m src.generate_data
 python -m src.validate_data
 
+# Part 2: fit the marketing mix models (about 4 minutes each step on a laptop)
+python -m src.mmm
+python -m src.mmm_experiments
+
 jupyter lab
 ```
 
@@ -96,7 +130,10 @@ pandas · NumPy · Matplotlib · PyMC-Marketing (Bayesian MMM) · statsmodels
 - Kopi Kipi is fictional and all data is synthetic. Results show how the methods work and what they reveal, not facts about a real brand.
 - Fees are the real Shopee and TikTok Shop fees for a non-mall food & beverage store as of November 2026, applied to the whole two-year period. HPP values are estimates.
 - Part 1: break-even ROAS covers contribution only (no fixed costs such as team or warehouse). Orders are treated as single-SKU. Differences in dashboard ROAS between SKUs come from assumed conversion rates.
-- Limitations of Parts 2 and 3 will be added when they are published.
+- Part 2: the model has the same structure as the data generator (geometric adstock, logistic saturation), so recovery is a best case; with real data the shape of the response is itself uncertain. Noise is 9% of daily GMV and there is no cross-platform effect.
+- Part 2: some effects are not recovered well. Shopee affiliate is underestimated (about Rp208k per video against a true Rp390k), the Shopee voucher effect is about twice the true value, and the two small Shopee ad channels stay uncertain even after the experiment (shop + live ads: model 2.0x, true 5.0x). Channels this small need their own test.
+- Part 2: the experiment is simulated by recomputing GMV with the true ad response, so it shows what a test would reveal, not the practical frictions of running one. Using affiliate commission as a model input is explained but not demonstrated, because in this data commission is tied only to video-attributed sales.
+- Limitations of Part 3 will be added when it is published.
 
 ## License
 
