@@ -43,17 +43,18 @@ One Bayesian model per platform (PyMC-Marketing), on 730 days of store GMV. Ads 
 
 **Findings**
 
-- **The dashboard overstates every channel, by 1.4x to 2.9x.** TikTok Product GMV Max reports 7.0x; its real, incremental ROAS is about **3.2x**, just under its 3.7x break-even. TikTok LIVE GMV Max reports 4.0x and really earns about **1.4x**.
+- **The dashboard overstates every channel, by 1.4x to 2.9x.** TikTok Product GMV Max has a dashboard ROAS of 7.0x but an incremental ROAS of about **3.2x**, just under its 3.7x break-even. TikTok LIVE GMV Max: 4.0x on the dashboard, about **1.4x** incremental.
 - **About half of sales would happen anyway.** Baseline (brand, repeat buyers, organic) is 53% of Shopee GMV and 46% of TikTok GMV. Promo depth adds 17-21%, ads 13-15%, campaign days 7-11%, affiliate 3% on Shopee and 13% on TikTok.
 - **No channel qualifies to scale up.** TikTok LIVE GMV Max and affiliate on today's commission terms lose money (cut or fix). The Shopee ad channels and TikTok Product GMV Max need a test before any budget moves.
 - **On Shopee, the honest first answer was "we can't tell".** Shopee ad spend rises and falls with campaigns, so the model could not separate the two: Shopee GMV Max came out at 4.4x with an interval from 1.5x to 7.1x (true value: 2.5x).
 - **Reallocating on those numbers would have lost money.** Moving the same budget by the model's best guess put 36% more into Shopee GMV Max. The model expected a gain of Rp62k contribution a day; checked against the true response curves, the plan **loses about Rp137k a day** (about Rp50 million a year).
 - **A 12-week spend experiment fixes it.** Setting each Shopee ad channel to 0x, 1x or 2x spend each week, outside campaign days, narrows Shopee GMV Max to 1.3-4.1x. The same optimiser then cuts it by 43% and moves the money to TikTok Product GMV Max and Shopee auto ads: a **gain of about Rp131k a day** (about Rp48 million a year). The test costs about Rp8.4 million and pays back in about two months.
+- **GMV Max targets have to be set per promo period.** GMV Max optimises on dashboard ROAS, so the target is break-even × the dashboard's inflation factor (dashboard ROAS ÷ incremental ROAS on the same days). For TikTok GMV Max the factor is about 2.0 on normal days, 2.2 on payday and 4.2 on double dates, giving targets of about **7x, 9x and 24x**. On double dates the campaign brings the buyers; the honest move is to spend less on GMV Max, not more.
 - **Two common shortcuts make ads look 3-4x better than they are.** Without campaign flags, TikTok Product GMV Max comes out at 12.8x; a simple regression of sales on spend says 11.1x. The true value is 3.5x.
 
 ![Reallocating before and after the experiment, checked against the true response](figures/p2_reallocation_check.png)
 
-**Tools for the seller:** incremental ROAS per channel with a probability of being above break-even, marginal ROAS (what the next rupiah earns), a decision rule per channel (scale up / keep / cut or fix / test first), and a reallocated budget that Part 3 uses as one of its scenarios.
+**Tools for the seller:** incremental ROAS per channel with a probability of being above break-even, marginal ROAS (what the next rupiah earns), a decision rule per channel (scale up / keep / cut or fix / test first), GMV Max target ROAS per promo period, and a reallocated budget that Part 3 uses as one of its scenarios.
 
 The model is sharp where spend moved on its own and vague where it moved with campaigns. An MMM gives ranges, not single numbers. When the range is too wide to decide, run a test before moving the budget.
 
@@ -83,7 +84,7 @@ kopi-kipi-ecom/
 │   ├── validate_data.py          # automatic checks on the generated data
 │   ├── unit_economics.py         # promo plan, margins and break-even ROAS per SKU
 │   ├── mmm.py                    # Part 2: fit one MMM per platform, diagnostics, recovery check
-│   ├── mmm_analysis.py           # Part 2: response curves, decision rule, budget reallocation
+│   ├── mmm_analysis.py           # Part 2: response curves, decision rule, budget reallocation, GMV Max targets
 │   ├── mmm_experiments.py        # Part 2: simulated Shopee spend experiment, common-mistake model
 │   ├── plot_style.py             # shared chart style
 │   ├── build_assumptions_workbook.py  # builds the Excel model and CSV tables
@@ -133,6 +134,7 @@ pandas · NumPy · Matplotlib · PyMC-Marketing (Bayesian MMM) · statsmodels
 - Part 2: the model has the same structure as the data generator (geometric adstock, logistic saturation), so recovery is a best case; with real data the shape of the response is itself uncertain. Noise is 9% of daily GMV and there is no cross-platform effect.
 - Part 2: some effects are not recovered well. Shopee affiliate is underestimated (about Rp208k per video against a true Rp390k), the Shopee voucher effect is about twice the true value, and the two small Shopee ad channels stay uncertain even after the experiment (shop + live ads: model 2.0x, true 5.0x). Channels this small need their own test.
 - Part 2: the experiment is simulated by recomputing GMV with the true ad response, so it shows what a test would reveal, not the practical frictions of running one. Using affiliate commission as a model input is explained but not demonstrated, because in this data commission is tied only to video-attributed sales.
+- Part 2: GMV Max targets are per channel and promo period, not per SKU (the model is store-level), and their intervals are wide (TikTok normal day: about 4x to 10x). The inflation factor can change once the target changes, so targets are a starting point to re-measure.
 - Limitations of Part 3 will be added when it is published.
 
 ## License
