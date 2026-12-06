@@ -211,3 +211,47 @@ def true_outcome(alloc: pd.DataFrame, fits: dict[str, Fitted]) -> dict:
     d = np.array([true_response(c, n) - true_response(c, o) for c, o, n in
                   zip(alloc["channel"], alloc["current_daily_spend"], alloc["new_daily_spend"])])
     return {"delta_gmv_per_day": float(d.sum()), "delta_contribution_per_day": float((d * margin).sum())}
+
+
+# --------------------------------------------------------------------------- GMV Max targets
+PERIODS = ["Normal day", "Payday", "Days around twin dates", "Double date"]
+PERIOD_BEP_SCENARIO = {"Normal day": "aon", "Payday": "payday", "Days around twin dates": "aon",
+                       "Double date": "double_date"}
+
+
+def promo_period(df: pd.DataFrame) -> np.ndarray:
+    """Label each day: double date, the two days before/after it, payday window, or a normal day."""
+    return np.select(
+        [df["twin_date"] == 1, (df["pre_campaign"] == 1) | (df["post_campaign"] == 1), df["payday"] == 1],
+        ["Double date", "Days around twin dates", "Payday"], "Normal day")
+
+
+def gmv_max_targets(f: Fitted, channel: str, bep: pd.DataFrame) -> pd.DataFrame:
+    """Dashboard inflation factor and GMV Max target ROAS per promo period.
+
+    inflation factor = dashboard ROAS / incremental ROAS on the same days (ratio of totals);
+    the 94% interval comes from the posterior samples of incremental sales.
+    target = break-even ROAS of that period (Part 1, platform level) x inflation factor.
+    `bep` is results/part1_platform_bep_roas.csv.
+    """
+    per = promo_period(f.df)
+    i = CHANNELS[f.platform].index(channel)
+    bep_p = bep[bep["platform"] == f.platform].set_index("scenario")["bep_roas"]
+    rows = []
+    for p in PERIODS:
+        m = per == p
+        spend = f.df.loc[m, channel].sum()
+        dash = f.df.loc[m, f"dashboard_gmv_{channel}"].sum()
+        incr = f.channel_contrib[:, m, i].sum(1)
+        factor = dash / incr
+        lo, hi = hdi(factor)
+        be = float(bep_p[PERIOD_BEP_SCENARIO[p]])
+        point = (dash / spend) / (incr.mean() / spend)
+        rows.append({
+            "platform": f.platform, "channel": channel, "period": p, "days": int(m.sum()),
+            "dashboard_roas": dash / spend, "incremental_roas": incr.mean() / spend,
+            "inflation_factor": point, "factor_hdi_3": lo, "factor_hdi_97": hi,
+            "break_even_roas": be, "gmv_max_target_roas": be * point,
+            "target_hdi_3": be * lo, "target_hdi_97": be * hi,
+        })
+    return pd.DataFrame(rows)
