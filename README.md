@@ -1,6 +1,6 @@
 # Kopi Kipi E-commerce Marketing Analytics
 
-> **Status:** work in progress. Parts 1 and 2 are complete; Part 3 is in development.
+> **Status:** all three parts are complete. Final packaging (executive summary, requirements) is in progress.
 
 A three-part marketing analytics case study for **Kopi Kipi**, a fictional coffee brand that sells on **Shopee** and **TikTok Shop by Tokopedia**. The series answers three questions every marketplace seller faces:
 
@@ -8,7 +8,7 @@ A three-part marketing analytics case study for **Kopi Kipi**, a fictional coffe
 |---|---|---|---|
 | 1 | Break-even ROAS | Are our ads actually profitable? | [01_break_even_roas.ipynb](notebooks/01_break_even_roas.ipynb) |
 | 2 | Marketing Mix Model (MMM) | Is dashboard ROAS real, and which channels actually drive sales? | [02_marketing_mix_model.ipynb](notebooks/02_marketing_mix_model.ipynb) |
-| 3 | Forecasting & scenarios | If we change the budget, what happens to sales *and* profit? | `notebooks/03_forecasting_scenarios.ipynb` |
+| 3 | Forecasting & scenarios | If we change the budget, what happens to sales *and* profit? | [03_forecasting_scenarios.ipynb](notebooks/03_forecasting_scenarios.ipynb) |
 
 The three parts connect: the break-even ROAS from Part 1 is compared with the incremental ROAS estimated in Part 2, and both feed the profit forecast for each budget scenario in Part 3.
 
@@ -58,6 +58,31 @@ One Bayesian model per platform (PyMC-Marketing), on 730 days of store GMV. Ads 
 
 The model is sharp where spend moved on its own and vague where it moved with campaigns. An MMM gives ranges, not single numbers. When the range is too wide to decide, run a test before moving the budget.
 
+## Part 3: If we change the budget, what happens to sales and profit?
+
+**Notebook:** [notebooks/03_forecasting_scenarios.ipynb](notebooks/03_forecasting_scenarios.ipynb)
+
+A sales forecast is only useful for planning if it changes when the plan changes. The Part 2 marketing mix model has spend, promos and campaign days inside it, so it can forecast December under different ad budgets. Each forecast is turned into profit with the Part 1 margins: contribution = GMV × contribution margin of that promo period − ad spend.
+
+Before trusting it, the model is tested on months it has not seen (a rolling backtest: train to the end of August, forecast September; repeat for October and November) against a plain time-series forecast (ETS, weekly seasonality and trend, sales history only).
+
+![Change in December sales and contribution for each budget scenario, with the answer key](figures/p3_sales_vs_profit.png)
+
+**Findings**
+
+- **The plan with the most sales is the least profitable.** Spending 30% more on ads in December (Rp21 million) brings about **Rp58 million more sales but about Rp5 million less contribution**, with only an 8% chance of beating business as usual. The extra spend earns about 2.8x incremental ROAS, below the 3.7-4.0x needed to break even.
+- **Cutting the budget by 30% is the most profitable plan.** It loses about Rp53 million of sales but **adds about Rp7.5 million of contribution** (94% range +Rp2.6 to +11.9 million; better than business as usual with more than 99% probability). The optimiser cuts the weakest channels hardest: Shopee GMV Max, TikTok LIVE GMV Max and Shopee shop + live ads are halved; TikTok Product GMV Max is trimmed by about 10%.
+- **Reallocating the same budget is a safe, small gain:** about +Rp2 million of contribution, with a 77% chance of beating business as usual.
+- **The answer key agrees.** Run forward with each plan's spend, the true December gives the same profit ranking (cut > reallocate > business as usual > scale up), and every true change is inside the forecast's 94% range.
+- **December 2026 is forecast at Rp1.76 billion of sales** (94% range Rp1.71-1.82 billion) under business as usual, with 12.12 as the biggest day: about Rp79 million on Shopee and Rp57 million on TikTok Shop.
+- **A forecast without spend inside can't plan.** In the backtest the MMM missed monthly totals by about 1% (ETS: 2-4%) and double dates by 3-8%. ETS missed double dates by about 58%, because it treats them as random spikes, and its forecast stays the same whether the budget doubles or goes to zero.
+
+![December 2026 forecast under business as usual](figures/p3_december_forecast.png)
+
+**Tools for the seller:** a daily forecast with ranges that moves with the ad plan, a scenario table (sales, contribution and the probability of beating the current plan) for any total budget, and a backtest to check the forecast before relying on it.
+
+Planning the ad budget on sales alone rewards the wrong plan. Forecast sales and profit together, with ranges, and treat a large cut as something to roll out in steps and measure, because the model cannot see long-term effects such as repeat buyers.
+
 ## About the data
 
 Kopi Kipi is not a real brand, and **all data in this repository is synthetic**. It is generated from known "true" effects (ad response curves, carry-over, campaign and promo effects), which means the models can be checked against the truth. That is something real-world data never allows.
@@ -86,6 +111,7 @@ kopi-kipi-ecom/
 │   ├── mmm.py                    # Part 2: fit one MMM per platform, diagnostics, recovery check
 │   ├── mmm_analysis.py           # Part 2: response curves, decision rule, budget reallocation, GMV Max targets
 │   ├── mmm_experiments.py        # Part 2: simulated Shopee spend experiment, common-mistake model
+│   ├── forecast.py               # Part 3: rolling backtest vs ETS, December forecast, budget scenarios
 │   ├── plot_style.py             # shared chart style
 │   ├── build_assumptions_workbook.py  # builds the Excel model and CSV tables
 │   └── utils.py                  # shared helpers (paths, formatting)
@@ -119,6 +145,10 @@ python -m src.validate_data
 python -m src.mmm
 python -m src.mmm_experiments
 
+# Part 3: backtest (about 10 minutes) and December scenarios (about 5 minutes)
+python -m src.forecast backtest
+python -m src.forecast december
+
 jupyter lab
 ```
 
@@ -135,7 +165,11 @@ pandas · NumPy · Matplotlib · PyMC-Marketing (Bayesian MMM) · statsmodels
 - Part 2: some effects are not recovered well. Shopee affiliate is underestimated (about Rp208k per video against a true Rp390k), the Shopee voucher effect is about twice the true value, and the two small Shopee ad channels stay uncertain even after the experiment (shop + live ads: model 2.0x, true 5.0x). Channels this small need their own test.
 - Part 2: the experiment is simulated by recomputing GMV with the true ad response, so it shows what a test would reveal, not the practical frictions of running one. Using affiliate commission as a model input is explained but not demonstrated, because in this data commission is tied only to video-attributed sales.
 - Part 2: GMV Max targets are per channel and promo period, not per SKU (the model is store-level), and their intervals are wide (TikTok normal day: about 4x to 10x). The inflation factor can change once the target changes, so targets are a starting point to re-measure.
-- Limitations of Part 3 will be added when it is published.
+- Part 3: the forecast inherits the Part 2 model, so the same best-case caveat applies; the close match with the answer key for December partly reflects that. The backtest, which includes real noise, is the fairer test of accuracy.
+- Part 3: the model assumes the same amount of noise every day, but TikTok's noise grows with the store (about +60% over two years). Its 94% range is too narrow: in the backtest it held 84% of TikTok days (Shopee: 94%).
+- Part 3: December inputs are a plan, not known values. Flash sales enter at their expected rate, and the trend is extended in a straight line. The truth check uses the generator's expected values without day-to-day noise.
+- Part 3: the optimiser plans on average spend levels and moves each channel by one multiplier across all day types. Affiliate, fixed costs and stock limits are left out because they are the same in every scenario.
+- Part 3: the model sees one month at a time. It cannot see effects that build over months (new customers who come back, search ranking, platform rewards for ad spend), which would make cuts look better than they are in the long run.
 
 ## License
 
