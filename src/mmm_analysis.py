@@ -159,12 +159,14 @@ def verdict(p_profitable: float, p_marginal: float, sure: float = 0.8) -> str:
 # --------------------------------------------------------------------------- budget reallocation
 def reallocate(fits: dict[str, Fitted], bounds: tuple[float, float] = (0.5, 2.0),
                n_samples: int = 1000, seed: int = 42,
-               current: dict[str, float] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+               current: dict[str, float] | None = None,
+               total_factor: float = 1.0) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Move the same total daily ad budget across the five ad channels to maximise contribution.
 
     Objective: posterior-mean contribution = sum over channels of BEP-margin x incremental GMV.
     Each channel stays within `bounds` x its current level (a realistic step, not a jump).
-    Affiliate activity is held fixed. Returns (allocation table, per-sample outcome).
+    Affiliate activity is held fixed. `total_factor` scales the total budget (1.3 = +30%).
+    Returns (allocation table, per-sample outcome).
     """
     rng = np.random.default_rng(seed)
     chans = [(p, c) for p in PLATFORMS for c in AD_CHANNELS[p]]
@@ -179,8 +181,8 @@ def reallocate(fits: dict[str, Fitted], bounds: tuple[float, float] = (0.5, 2.0)
         return -(outcome(z * cur) * margin).sum(1).mean() / 1e6
 
     total = cur.sum()
-    res = minimize(neg_profit, np.ones(len(cur)), method="SLSQP", bounds=[bounds] * len(cur),
-                   constraints=[{"type": "eq", "fun": lambda z: (z * cur).sum() / total - 1}],
+    res = minimize(neg_profit, np.full(len(cur), total_factor), method="SLSQP", bounds=[bounds] * len(cur),
+                   constraints=[{"type": "eq", "fun": lambda z: (z * cur).sum() / total - total_factor}],
                    options={"maxiter": 500, "ftol": 1e-12})
     new = res.x * cur
     g0, g1 = outcome(cur), outcome(new)

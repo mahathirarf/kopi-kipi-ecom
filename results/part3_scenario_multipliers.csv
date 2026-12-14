@@ -1,0 +1,21 @@
+scenario,channel,multiplier
+Business as usual,shopee_gmv_max,1.0
+Business as usual,shopee_auto_ads,1.0
+Business as usual,shopee_shop_live_ads,1.0
+Business as usual,tiktok_product_gmv_max,1.0
+Business as usual,tiktok_live_gmv_max,1.0
+Reallocation,shopee_gmv_max,0.567897970088524
+Reallocation,shopee_auto_ads,1.1934219736406393
+Reallocation,shopee_shop_live_ads,0.5000000000000002
+Reallocation,tiktok_product_gmv_max,1.416189962485157
+Reallocation,tiktok_live_gmv_max,0.5
+Scale up (+30%),shopee_gmv_max,0.9143040898485202
+Scale up (+30%),shopee_auto_ads,1.5260269521746415
+Scale up (+30%),shopee_shop_live_ads,0.5000000000000001
+Scale up (+30%),tiktok_product_gmv_max,1.741805628080097
+Scale up (+30%),tiktok_live_gmv_max,0.5
+Cut (-30%),shopee_gmv_max,0.5
+Cut (-30%),shopee_auto_ads,0.6933729468118099
+Cut (-30%),shopee_shop_live_ads,0.5
+Cut (-30%),tiktok_product_gmv_max,0.9020496714112655
+Cut (-30%),tiktok_live_gmv_max,0.5000000000000001
