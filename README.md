@@ -1,6 +1,6 @@
 # Kopi Kipi E-commerce Marketing Analytics
 
-> **Status:** all three parts are complete. Final packaging (executive summary, requirements) is in progress.
+> **Short on time?** Read the one-page [Executive Summary](EXECUTIVE_SUMMARY.md).
 
 A three-part marketing analytics case study for **Kopi Kipi**, a fictional coffee brand that sells on **Shopee** and **TikTok Shop by Tokopedia**. The series answers three questions every marketplace seller faces:
 
@@ -82,6 +82,28 @@ Before trusting it, the model is tested on months it has not seen (a rolling bac
 **Tools for the seller:** a daily forecast with ranges that moves with the ad plan, a scenario table (sales, contribution and the probability of beating the current plan) for any total budget, and a backtest to check the forecast before relying on it.
 
 Planning the ad budget on sales alone rewards the wrong plan. Forecast sales and profit together, with ranges, and treat a large cut as something to roll out in steps and measure, because the model cannot see long-term effects such as repeat buyers.
+
+## Beyond coffee
+
+Nothing here is specific to coffee. Any seller on Shopee, TikTok Shop, Tokopedia or Lazada faces the same three questions, and the same steps answer them:
+
+1. Work out what is left of each sale after discounts, platform fees and product cost, and set break-even ROAS from it, per product, platform and promo period.
+2. Measure what ads add on top of sales that would happen anyway (a marketing mix model on store-level daily data), and test spend where the model can't tell.
+3. Forecast sales and profit for each budget plan before choosing one.
+
+The inputs are data a seller already has: daily orders and settlement reports, ad spend per channel, the promo calendar and the platform fee schedule.
+
+## Skills demonstrated
+
+| Area | What the project shows |
+|---|---|
+| Unit economics | Contribution margin and break-even ROAS per SKU, platform and promo period from real Shopee and TikTok Shop fee structures |
+| Bayesian modelling | Marketing mix model (PyMC-Marketing) with adstock and saturation, diagnostics, recovery checks against known true values |
+| Causal thinking | Dashboard attribution vs incremental effect, confounding by campaign days, common modelling shortcuts that inflate ROAS |
+| Experiment design | A 12-week spend test to separate ads from campaigns, with its cost and payback |
+| Forecasting | Rolling-origin backtest against an ETS benchmark, prediction intervals and their coverage |
+| Optimisation & scenarios | Budget reallocation under constraints, scenarios judged on profit with uncertainty |
+| Communication | Findings written for sellers, decision rules, honest limitations |
 
 ## About the data
 
