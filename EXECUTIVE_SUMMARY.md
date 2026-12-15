@@ -2,7 +2,7 @@
 
 **Kopi Kipi** is a fictional coffee brand that sells on Shopee and TikTok Shop and spends about **Rp70 million a month on ads**. The ads dashboards say almost every campaign is profitable. This project checks that claim in three steps and turns the answers into decisions a seller can act on.
 
-![Change in December sales and contribution for each budget scenario](figures/p3_sales_vs_profit.png)
+![Dashboard ROAS vs incremental ROAS vs break-even, per channel](figures/p2_dashboard_vs_incremental.png)
 
 ## Three questions, three answers
 
